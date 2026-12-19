@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scalpin AI – Automated scalping for MT4, MT5 and cTrader</title>
+<meta name="description" content="Fully automated scalping with risk limits you control. Free app, one lifetime access code.">
+<meta name="theme-color" content="#08071d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080419;--navy:#0a1736;--deep:#070f26;--line:rgba(255,214,120,.14);--line2:rgba(241,180,28,.55);--hair:rgba(255,255,255,.07);--tx:#f3ecd6;--body:#d6d1c2;--soft:#c4bfb3;--mut:#9aa8cc;--ac:#4db8ff;--gold:#ffc933;--g2:#ffd351;--g3:#f1b41c;--ink:#1b1405;--bad:#ff6b8a;--r:14px;--pad:clamp(18px,5.3vw,28px);--cp:clamp(20px,6vw,36px);--nh:60px;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--head:"Chakra Petch","Space Grotesk",system-ui,sans-serif;--gt:linear-gradient(90deg,#fff1aa,#ffcf3f 62%,#f2ae12);--gb:linear-gradient(180deg,#ffd351,#f1b41c);--glow:0 0 18px rgba(255,201,51,.45);--logo:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20120%20120'%3E%3Cdefs%3E%3CradialGradient%20id='b'%20cx='35%25'%20cy='22%25'%20r='90%25'%3E%3Cstop%20offset='0'%20stop-color='%232c43a0'/%3E%3Cstop%20offset='.55'%20stop-color='%23111d4e'/%3E%3Cstop%20offset='1'%20stop-color='%23080419'/%3E%3C/radialGradient%3E%3ClinearGradient%20id='t'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff6c4'/%3E%3Cstop%20offset='1'%20stop-color='%23ffd351'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='l'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23ffd351'/%3E%3Cstop%20offset='1'%20stop-color='%23e8a712'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='d'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23d9a021'/%3E%3Cstop%20offset='1'%20stop-color='%23a8740a'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='r'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff1aa'/%3E%3Cstop%20offset='.5'%20stop-color='%23c99a22'%20stop-opacity='.7'/%3E%3Cstop%20offset='1'%20stop-color='%23ffd351'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='h'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23fff'%20stop-opacity='.4'/%3E%3Cstop%20offset='1'%20stop-color='%23fff'%20stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle%20cx='60'%20cy='60'%20r='58.5'%20fill='url(%23b)'/%3E%3Cpath%20d='M12%2052C16%2026%2036%208%2060%208s44%2018%2048%2044C88%2040%2032%2040%2012%2052Z'%20fill='url(%23h)'/%3E%3Ccircle%20cx='60'%20cy='60'%20r='46'%20fill='none'%20stroke='%23ffd351'%20stroke-opacity='.28'%20stroke-dasharray='2%204'/%3E%3Cg%20stroke='%23111d4e'%20stroke-width='1.4'%20stroke-linejoin='round'%3E%3Cpath%20d='M60%2034l22.5%2013L60%2060%2037.5%2047z'%20fill='url(%23t)'/%3E%3Cpath%20d='M37.5%2047L60%2060v26L37.5%2073z'%20fill='url(%23l)'/%3E%3Cpath%20d='M82.5%2047v26L60%2086V60z'%20fill='url(%23d)'/%3E%3C/g%3E%3Cg%20fill='%23ffd351'%3E%3Ccircle%20cx='60'%20cy='14'%20r='3'/%3E%3Ccircle%20cx='20.2'%20cy='83'%20r='3'/%3E%3Ccircle%20cx='99.8'%20cy='83'%20r='3'/%3E%3C/g%3E%3Ccircle%20cx='60'%20cy='60'%20r='55'%20fill='none'%20stroke='%23fff'%20stroke-opacity='.14'/%3E%3Ccircle%20cx='60'%20cy='60'%20r='58.5'%20fill='none'%20stroke='url(%23r)'%20stroke-width='1.5'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;margin:0}html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:76px}
+body{position:relative;color:var(--tx);font:400 16px/1.7 "Hanken Grotesk",system-ui,sans-serif;padding-bottom:96px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:absolute;inset:0 0 auto 0;height:1250px;z-index:-2;background:radial-gradient(110% 42% at 95% 12%,#182d76 0%,#0f1949 45%,transparent 80%),linear-gradient(180deg,#0f1949 0,#0a0e2c 18%,#080419 42%)}
+body::after{content:"";position:absolute;inset:0 0 auto 0;height:1250px;z-index:-1;pointer-events:none;background:linear-gradient(#7e96ff12 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#7e96ff12 1px,transparent 1px) 0 0/60px 60px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+a{color:var(--ac);text-underline-offset:4px}a:hover{color:var(--g2)}button,input,select{font:inherit;color:inherit}b,dt{font-weight:600;color:var(--tx)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.12}
+h2{font-size:clamp(1.75rem,8.3vw,3rem);margin-bottom:clamp(14px,3.5vw,22px);background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,201,51,.25))}
+h3{font-size:clamp(1.15rem,5.2vw,1.4rem);margin-bottom:6px;color:var(--gold);text-shadow:0 0 14px rgba(255,201,51,.3)}
+h1{font-size:clamp(2.15rem,10vw,4.6rem);letter-spacing:.005em;margin-top:18px;color:var(--tx)}
+h1 .g{display:block;background:linear-gradient(180deg,#ffefa4,#ffd351 55%,#f1b41c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,201,51,.3))}
+.w{max-width:1040px;margin:auto;padding:0 var(--pad)}section{padding:clamp(56px,17vw,112px) 0;border-top:1px solid var(--line)}
+section>.w::before{content:attr(data-k);display:block;margin-bottom:12px;font:500 .78rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ac);text-shadow:0 0 12px rgba(77,184,255,.5)}
+section>.w>h2+p.mut{max-width:52ch;font-size:clamp(1.02rem,4.6vw,1.2rem);line-height:1.75;color:var(--body)}
+.mut{color:var(--mut)}.sm{font-size:.92rem;line-height:1.7}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eb{display:block;font:500 .78rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#99a0b0}.eb2{font:500 .75rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.btn{display:inline-block;border:1.5px solid var(--ac);background:#0b1740;border-radius:12px;padding:15px 26px;cursor:pointer;text-decoration:none;text-align:center;transition:.18s;font-weight:600;color:var(--tx);box-shadow:0 0 18px -6px rgba(77,184,255,.55)}.btn:hover{background:#10224e;color:var(--tx)}
+.btn.p{background:var(--gb);color:var(--ink);border-color:var(--g2);font-weight:700;box-shadow:var(--glow)}.btn.p:hover{background:linear-gradient(180deg,#ffe07a,#f7bd22);color:var(--ink)}.btn:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--g2);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:#08071dd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.nav{display:flex;align-items:center;gap:12px;height:var(--nh)}.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;line-height:1.2}.logo:hover{color:inherit}
+.lg{display:block;flex:none;width:38px;height:38px;border-radius:50%;background:var(--logo) center/cover;box-shadow:0 0 14px rgba(255,201,51,.35)}
+.logo b{display:block;font:600 1.2rem/1.1 var(--head);color:var(--g2);text-shadow:0 0 14px rgba(255,201,51,.35)}.logo small{display:block;font:.62rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.go{font-size:1.6rem;line-height:1;color:var(--g2);margin-left:4px}
+.nav nav{display:flex;gap:2px}.nav nav a{text-decoration:none;color:var(--mut);padding:8px 14px;border-radius:99px;font-size:.95rem}.nav nav a:hover,.nav nav a.on{color:var(--g2);background:#ffc9330f}
+.nav>.btn.p{padding:6px 16px;font:600 1rem/1.5 var(--head);border-radius:8px;white-space:nowrap}
+#mb{display:none;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,201,51,.25);background:#17131f;cursor:pointer;font-size:1rem;color:var(--g2)}
+@media(min-width:821px){.go{display:none}}
+@media(max-width:820px){#mb{display:block}.logo small{display:none}.nav nav{display:none;position:absolute;top:var(--nh);left:0;right:0;flex-direction:column;background:#08071d;padding:4px var(--pad) 24px;gap:0;border-bottom:1px solid var(--line)}.nav nav.open{display:flex}.nav nav a{padding:18px 0;border-radius:0;border-bottom:1px solid var(--hair);font-size:1.25rem;color:var(--tx);background:none!important}}
+@media(max-width:380px){.go{display:none}}
+.hero{padding:clamp(60px,20vw,104px) var(--pad) 24px}.hero>p{max-width:560px;margin:24px 0 0;color:var(--soft);font-size:clamp(1.05rem,4.85vw,1.3rem);line-height:1.65}.row{display:flex;gap:12px;flex-wrap:wrap}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}.tags span{border:1px solid rgba(77,184,255,.35);border-radius:8px;padding:11px 16px;font-size:.85rem;color:var(--tx);background:#0f225080}.tags i{font:normal .95rem var(--mono);color:var(--ac);margin-right:10px;text-shadow:0 0 10px rgba(77,184,255,.5)}
+.hero-logo{width:min(100%,326px);aspect-ratio:1;margin:44px auto 0;border-radius:50%;background:var(--logo) center/cover;box-shadow:0 0 70px rgba(255,201,51,.22),0 0 24px rgba(255,201,51,.25)}
+.jw{margin:34px 0;padding:22px 0;border-block:1px solid var(--line)}
+.jump{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 20px;border:1.5px solid var(--g3);border-radius:14px;background:linear-gradient(180deg,#14142e,#0f1a45);box-shadow:0 0 28px -4px rgba(255,201,51,.3),inset 0 0 24px rgba(255,201,51,.05);text-decoration:none;color:var(--tx)}.jump:hover{color:var(--tx);box-shadow:0 0 36px -2px rgba(255,201,51,.45)}
+.jump b{display:block;font:700 1.55rem/1.15 var(--head);color:#ffeea0;text-shadow:0 0 16px rgba(255,201,51,.4)}.jump small{display:block;margin-top:14px;font-size:.95rem;color:var(--tx)}
+.jump i{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--gb);color:var(--ink);box-shadow:0 0 0 3px #3a2d10,0 0 0 4.5px var(--g3),var(--glow)}
+.stats{display:flex;gap:20px 44px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}.stats span{font:.72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}.stats b{display:block;font:700 1.25rem var(--head);margin-top:4px;color:var(--gold);text-shadow:0 0 14px rgba(255,201,51,.3)}
+.card,.chart,.tw,dialog,.contact{border:1px solid var(--line2);border-radius:var(--r);background:linear-gradient(180deg,#0f2250,#0b1a3f);box-shadow:0 0 30px -12px rgba(255,201,51,.3)}.card{position:relative;padding:var(--cp)}.card p{margin-top:6px}.card p a{font-size:.95rem}
+.chart{margin-top:44px;padding:clamp(16px,4vw,26px)}.chart .row{margin-bottom:16px;align-items:center;justify-content:space-between}
+.chart svg{width:100%;height:auto;display:block;border-radius:10px;background:#070f26 linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 40px;border:1px solid var(--hair)}.chart small{color:var(--mut);display:block;margin-top:16px;font-size:.88rem;max-width:80ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}.st{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--g3);color:var(--g2);font:600 .85rem var(--mono);margin-bottom:18px;box-shadow:0 0 12px -2px rgba(255,201,51,.4)}
+.stack>*+*{margin-top:18px}.rows{margin:40px 0}.rows .r{display:grid;grid-template-columns:clamp(44px,19vw,80px) 1fr;padding:clamp(20px,5vw,30px) 0;border-bottom:1px solid var(--hair)}.rows .r:first-child{border-top:1px solid rgba(255,201,51,.3)}.rows .n{color:var(--ac);font-size:.9rem;padding-top:3px;text-shadow:0 0 10px rgba(77,184,255,.5)}.rows p{color:var(--mut);margin-top:4px}
+.df>div{padding:20px 0;border-bottom:1px solid var(--hair)}.df>div:last-child{border:0}.df dt{color:var(--gold)}.df dd{color:var(--mut);margin-top:4px}.df code,.card code{font-family:var(--mono);font-size:.88em;background:#0a1736;border-radius:6px;padding:3px 9px;color:var(--g2)}.h3b{font-size:clamp(1.4rem,6vw,1.8rem);margin-bottom:12px}
+.tl{margin-top:56px}.tl .it{display:grid;grid-template-columns:34px 1fr;gap:clamp(16px,5vw,30px);padding-bottom:40px;position:relative}.tl .it:not(:last-child)::after{content:"";position:absolute;left:16.5px;top:44px;bottom:6px;width:1px;background:linear-gradient(var(--g3),transparent)}.tl .st{margin:0}.tl h3{font-size:clamp(1.3rem,5.6vw,1.7rem);margin-top:2px}.tl p{color:var(--mut);margin-top:6px}
+.sim{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-top:36px;align-items:start}@media(max-width:780px){.sim{grid-template-columns:1fr}}
+label{display:block;margin:20px 0 8px;font-weight:600;font-size:.95rem;color:var(--tx)}.sim .card>label:first-child{margin-top:0}label span{float:right;color:var(--g2);font-family:var(--mono)}
+input[type=range]{width:100%;accent-color:var(--g3);height:22px}input[type=checkbox]{accent-color:var(--g3);width:16px;height:16px;vertical-align:-2px;margin-right:8px}
+input[type=number],input[type=text],input[type=email],select{width:100%;background:#0a1736;border:1px solid rgba(241,180,28,.3);border-radius:12px;padding:15px 18px;transition:border-color .15s}input:focus,select:focus{border-color:var(--g2);outline:0;box-shadow:0 0 14px -4px rgba(255,201,51,.5)}
+select{appearance:none;-webkit-appearance:none;background:#0a1736 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23ffc933' stroke-width='2' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg>") no-repeat right 18px center}
+.fld{position:relative}.fld span{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--g2);float:none;font-size:1.2rem;pointer-events:none}.fld select{padding:17px 48px 17px 50px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.chip{border:1px solid rgba(241,180,28,.35);border-radius:99px;padding:8px 16px;background:#0b1740;cursor:pointer;font-size:.92rem}.chip:hover{border-color:var(--g2)}.chip[aria-pressed=true]{background:var(--gb);color:var(--ink);border-color:var(--g2);font-weight:700;box-shadow:var(--glow)}
+.out{position:sticky;top:84px}.out div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--hair);font-size:.95rem;color:var(--mut)}.out div:last-of-type{border:0}.out b{font:500 1rem var(--mono);text-align:right;white-space:nowrap;color:var(--g2)}
+#warn{margin-top:14px;padding:14px 16px;border-radius:10px;background:#2a122180;border:1px solid #5a2440;color:#ffb3c8;display:none;font-size:.9rem;line-height:1.5}
+#guide{margin-top:clamp(64px,14vw,110px)!important}.gh{margin:clamp(56px,13vw,88px) 0 26px;padding-top:clamp(36px,9vw,56px);border-top:1px solid var(--line)}.gh .num{font-size:.9rem;color:var(--ac)}.gh h2{margin:6px 0 8px;font-size:clamp(1.6rem,7vw,2.6rem)}.gh p{font-size:1.05rem}
+.sc{margin-top:18px}.sc .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.sc .top h3{margin:0;font-size:clamp(1.4rem,6vw,2rem)}
+.bd{background:#0b1740;color:var(--g2);border:1px solid rgba(241,180,28,.4);border-radius:99px;padding:5px 16px;font-size:.85rem;white-space:nowrap}
+.rl{margin-top:18px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden}.rl>div{padding:14px 16px;background:#0c1b40}.rl>div+div{background:#28324b}.rl h4{font:500 .72rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}.rl p{color:var(--tx);margin-top:2px}.rl>div+div p{color:#ffee9f}.sw{margin-top:20px;color:var(--mut)}.sw b{color:var(--g2)}
+.tw{overflow-x:auto;margin-top:28px}table{border-collapse:collapse;width:100%;min-width:700px;font-size:.95rem}th{text-align:left;color:var(--mut);font:400 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:20px 22px;border-bottom:1px solid var(--line)}td{padding:20px 22px;border-bottom:1px solid var(--hair);font-family:var(--mono)}td:first-child{font:600 1rem "Hanken Grotesk",sans-serif;color:var(--gold)}td:last-child{font-family:inherit;color:var(--mut)}tr:last-child td{border:0}
+details{border-bottom:1px solid var(--hair);padding:clamp(20px,5vw,28px) 0}summary{cursor:pointer;font:600 clamp(1.05rem,4.6vw,1.25rem)/1.3 var(--head);list-style:none;display:flex;justify-content:space-between;gap:16px;color:var(--gold)}summary:hover{color:var(--g2)}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--g2);font-size:1.5rem;line-height:1}details[open] summary::after{content:"–"}details p{margin-top:12px;color:var(--body);max-width:64ch}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:32px}
+#dl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}@media(min-width:900px){#dl{grid-template-columns:repeat(3,1fr)}}.dl{padding:clamp(18px,5vw,30px)}.dl svg{display:block;margin-bottom:clamp(18px,5vw,30px);color:var(--g2)}.dl h3{font-size:clamp(1.15rem,5vw,1.6rem)}.dl>p:nth-of-type(2){border-top:1px solid var(--hair);margin-top:22px;padding-top:22px}.dl .btn{margin-top:16px;width:100%;padding:14px}.dl.me{border-color:var(--g2)}.dl.me::after{content:"Your device";position:absolute;top:16px;right:16px;font-size:.7rem;background:var(--gb);color:var(--ink);border-radius:99px;padding:2px 10px;font-weight:700}.on-list{font-weight:600;color:var(--g2)}
+.price-card{max-width:560px;border-radius:22px;border-color:var(--hair);background:linear-gradient(180deg,#10224e,#0b1a3f);box-shadow:none}.price-card .top{display:flex;justify-content:space-between;align-items:center}.price-card .top .mut{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}.price{font:700 clamp(3.8rem,17vw,5.6rem)/1 var(--head);margin-top:26px;background:linear-gradient(180deg,#fff1aa,#ffcf3f 60%,#f2ae12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,201,51,.3))}.price small{font:400 1.05rem "Hanken Grotesk",sans-serif;color:var(--mut)}
+ul.ck{list-style:none;padding:0;margin:28px 0}ul.ck li{padding:16px 0 16px 38px;border-bottom:1px solid var(--hair);position:relative;color:var(--body)}ul.ck li:last-child{border:0}ul.ck li::before{content:"✓";position:absolute;left:2px;color:var(--g2);font-weight:700}ul.bad li::before{content:"✕";color:var(--bad)}.lb{color:var(--mut);margin:18px 0 0}
+.coins{display:flex;gap:10px;margin:24px 0 18px}.coins i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.cta{text-align:center;background:radial-gradient(80% 55% at 50% 0,#1c2a5a80,transparent 75%),var(--bg)}.cta .row{justify-content:center}.cta .btn{min-width:min(100%,320px)}.cta h2{max-width:14ch;margin-inline:auto}
+.contact{position:relative;overflow:hidden;margin-top:clamp(48px,12vw,88px);text-align:left;padding:var(--cp)}.contact::after{content:"SCALPIN";position:absolute;top:22px;right:-6px;font:italic 800 3rem var(--head);letter-spacing:-.02em;color:#ffc9330f;pointer-events:none}.contact .lbl{color:var(--ac);font:500 .78rem var(--mono);letter-spacing:.1em}.contact h3{font-size:clamp(1.6rem,6.8vw,2.2rem);margin:14px 0}.contact p{color:var(--body);margin-bottom:22px}.contact a{color:var(--g2);font-size:1.15rem;font-weight:500}
+.tg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:14px;align-items:center;width:min(640px,calc(100vw - 20px));background:linear-gradient(180deg,#132a63,#0f2150);border:1px solid #b8962e;border-radius:16px;padding:16px 20px;text-decoration:none;color:var(--tx);box-shadow:0 14px 40px -6px #000,0 0 24px -8px rgba(255,201,51,.35)}.tg:hover{color:var(--tx);border-color:var(--g2)}
+.tg i{flex:none;width:48px;height:48px;border-radius:50%;background:#229ed9;display:grid;place-items:center;font-style:normal;font-size:1.2rem;box-shadow:0 0 0 2px #a8892d}.tg small{display:block;color:var(--mut);font-size:.9rem;line-height:1.3}.tg b{display:block;font:700 1.05rem/1.3 "Hanken Grotesk",sans-serif}.tg em{margin-left:auto;font-style:normal;color:var(--g2)}
+dialog{color:var(--tx);padding:clamp(22px,6vw,34px);width:min(520px,94vw);max-height:90vh;border-color:#b8962e}dialog::backdrop{background:#04020ee6;backdrop-filter:blur(4px)}dialog h2{margin-bottom:8px}
+.x{float:right;width:38px;height:38px;border-radius:50%;background:#17131f;border:1px solid rgba(255,201,51,.25);font-size:1.3rem;line-height:1;cursor:pointer;color:var(--g2)}.x:hover{border-color:var(--g2)}
+.bars{display:flex;gap:10px;margin:24px 0 20px}.bars i{height:6px;width:34px;border-radius:9px;background:#1a2a55;transition:.25s}.bars i.on{background:var(--gb);width:76px}.step{color:var(--ac);font-family:var(--mono);letter-spacing:.08em;margin:0 0 4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tile{background:#0b1740;border:1px solid rgba(241,180,28,.28);border-radius:12px;padding:22px 10px;display:grid;justify-items:center;gap:10px;font-weight:600;cursor:pointer}.tile svg{width:28px;height:28px;color:var(--tx)}.tile:hover{border-color:var(--g3)}.tile.on{border-color:var(--g2);background:#142a5e;box-shadow:var(--glow)}
+.nxt{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}.nxt .btn{padding:18px 10px;font-size:1.1rem}
+.addr{word-break:break-all;background:#070f26;border:1px dashed rgba(241,180,28,.4);border-radius:12px;padding:14px;margin:12px 0}.prog{display:flex;gap:6px;margin:18px 0}.prog i{flex:1;height:6px;border-radius:9px;background:#1a2a55}.prog i.on{background:var(--gb)}
+#toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--gb);color:var(--ink);padding:11px 20px;border-radius:10px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:50;width:max-content;max-width:90vw;box-shadow:var(--glow)}#toast.s{opacity:1}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:clamp(40px,10vw,64px) 0;color:#8f97b8;font-size:.9rem}footer .logo b{font-size:1.2rem}footer nav{display:flex;gap:12px 28px;flex-wrap:wrap;margin:24px 0}footer a{text-decoration:none;font-size:1.05rem;color:var(--tx)}footer a:hover{color:var(--g2)}footer p{max-width:78ch;line-height:1.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{0%,100%{opacity:.35}50%{opacity:1}}
+section#how{background:radial-gradient(60% 260px at 95% 8%,#4db8ff38,transparent),radial-gradient(50% 220px at 0 70%,#ffc93322,transparent),linear-gradient(180deg,#0c2050,#0a1736 280px)}section#settings{background:radial-gradient(60% 300px at 100% 10%,#4db8ff30,transparent),radial-gradient(55% 300px at 0 55%,#ffc93320,transparent),linear-gradient(180deg,#10224e,#0a1736)}section#signin{background:radial-gradient(60% 300px at 0 8%,#4db8ff2a,transparent),radial-gradient(55% 300px at 100% 60%,#ffc9331c,transparent),var(--deep)}section#download{background:radial-gradient(60% 260px at 100% 0,#4db8ff30,transparent),radial-gradient(50% 240px at 0 100%,#ffc93322,transparent),var(--navy)}section#pricing{background:radial-gradient(60% 300px at 0 10%,#4db8ff30,transparent),radial-gradient(55% 300px at 100% 55%,#ffc9331f,transparent),linear-gradient(180deg,#10224e,#0a1736 70%)}section#faq{background:var(--deep)}
+
+/* liquid glass */
+:root{--sheen:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 38%,rgba(255,255,255,.02) 62%,rgba(255,255,255,.08));--rim:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),inset 1px 0 0 rgba(255,255,255,.06)}
+header{background:rgba(8,7,29,.5);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:inset 0 -1px 0 rgba(255,255,255,.05),0 8px 30px -14px #000}
+.card,.chart,.tw,.contact,.price-card{background:var(--sheen),rgba(18,34,86,.42);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.14);border-top-color:rgba(255,255,255,.26);border-radius:22px;box-shadow:var(--rim),0 18px 44px -18px rgba(0,0,0,.7),0 0 34px -16px rgba(255,201,51,.25)}
+.dl.me{border-color:rgba(255,211,81,.7)}
+dialog{background:var(--sheen),rgba(14,26,70,.62);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid rgba(255,255,255,.18);border-top-color:rgba(255,255,255,.32);border-radius:26px;box-shadow:var(--rim),0 30px 80px -20px #000}
+.tg{background:var(--sheen),rgba(15,33,80,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.2);border-top-color:rgba(255,255,255,.34);border-radius:24px;box-shadow:var(--rim),0 16px 44px -10px #000}.tg:hover{border-color:rgba(255,211,81,.6)}
+.nav nav.open{background:rgba(8,7,29,.7);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header,.nav nav.open{background:#08071d}.card,.chart,.tw,.contact,.price-card,.tg{background:#0f2250}dialog{background:#0c1a45}}
+@media(prefers-reduced-transparency:reduce){header,.nav nav.open{background:#08071d}.card,.chart,.tw,.contact,.price-card,.tg{background:#0f2250}dialog{background:#0c1a45}}
+
+#dl{grid-template-columns:1fr!important;max-width:420px}
+/* header: two buttons */
+.hb{display:grid;grid-template-columns:auto auto;align-items:start;gap:0 8px}.hb .btn{padding:6px 14px;font:600 1rem/1.5 var(--head);border-radius:8px;white-space:nowrap}
+@media(max-width:820px){html{scroll-padding-top:152px}.nav{flex-wrap:wrap;height:auto}.logo{height:var(--nh)}#mb{order:2}.hb{order:3;flex:1 0 100%;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:12px}.hb .btn{padding:10px 6px;font-size:.92rem}}
+/* buy page */
+html.lock{overflow:hidden}#toast{z-index:200}
+#pay{position:fixed;inset:0;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#0c1745 0,#0b1642 30%,#0a1237 70%,#080e2b 100%);color:#e6e9f5;font-family:"Hanken Grotesk",system-ui,sans-serif}
+#pay[hidden]{display:none}
+.pp-x{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,201,51,.35);background:rgba(8,12,40,.75);color:#ffd351;font-size:1.2rem;line-height:1;cursor:pointer}
+.pp-in{max-width:520px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 21px 0}
+.pp-h{font:700 clamp(2rem,8.4vw,2.5rem)/1.15 "Chakra Petch",sans-serif;margin:0 0 28px;padding-right:44px;background:linear-gradient(180deg,#ffe58a,#f4b92b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pp-card{border:1px solid rgba(255,214,120,.22);border-radius:18px;background:linear-gradient(180deg,#12275f,#0f2155);padding:34px 29px 30px;box-shadow:0 0 30px -14px rgba(255,201,51,.3)}
+.pp-l{font-size:1.2rem;line-height:1.4;margin:0 0 18px;color:#dfe3f2}.pp-l+.pp-bots+.pp-l,.pp-bots+.pp-l{margin-top:26px}
+.pp-bots{display:grid;gap:14px}
+.pp-o{display:flex;gap:14px;align-items:flex-start;padding:18px 16px 16px;border-radius:12px;background:#060d26;border:1px solid rgba(255,255,255,.05);cursor:pointer}
+.pp-o input{position:absolute;opacity:0;pointer-events:none}
+.pp-r{flex:none;width:20px;height:20px;border-radius:50%;background:#fff;margin-top:5px}
+.pp-o.on{background:#14275f;border-color:#caa02a;box-shadow:0 0 22px -4px rgba(255,201,51,.45)}
+.pp-o.on .pp-r{background:radial-gradient(circle,#ffc933 0 38%,#0b1330 42% 56%,#ffc933 60%)}
+.pp-o b{display:block;font-size:1.2rem;font-weight:600;line-height:1.5;color:#f4f5fb}.pp-o small{display:block;margin-top:6px;font-size:.97rem;line-height:1.75;color:#9eabcf}
+.pp-pay{display:grid;gap:12px}
+.pp-p{background:#060d26;border-radius:12px;padding:12px 17px 12px 16px;border:1px solid rgba(255,255,255,.04)}
+.pp-pr{display:flex;align-items:center;gap:12px;min-height:46px}
+.pp-pr b{font-size:1rem;font-weight:700;color:#ffd351}
+.pp-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #fff;overflow:hidden;font-style:normal}.pp-ic.sq{border-radius:10px;border:0}.pp-ic svg{width:100%;height:100%;display:block}
+.pp-sa{margin-left:auto;background:none;border:0;color:#ffd351;font-size:1rem;cursor:pointer;padding:6px 0 6px 12px}
+.pp-ad{margin:10px 0 4px;padding:12px;border:1px dashed rgba(241,180,28,.45);border-radius:10px;background:#070f26;word-break:break-all;font:.85rem/1.5 var(--mono);color:#ffee9f}.pp-ad[hidden]{display:none}
+.pp-ad button{display:block;margin-top:10px;background:none;border:1px solid rgba(255,211,81,.5);color:#ffd351;border-radius:8px;padding:6px 14px;cursor:pointer;font:600 .85rem "Hanken Grotesk",sans-serif}
+.pp-gd{display:flex;align-items:center;gap:11px;margin-top:10px;padding:0 0 6px 0}.pp-gt{color:#ffd351;font-size:1rem;margin-right:6px;text-decoration:none}
+.pp-c{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid #20409a;background:#0f1f52}.pp-c svg{width:24px;height:24px}.pp-c.wa svg{color:#25d366;fill:#25d366}.pp-c.pt svg{fill:#2aa3e8}
+.pp-big{margin-top:44px;border:1px solid rgba(255,201,51,.5);border-radius:34px;background:linear-gradient(180deg,#14275f,#0d1c4a);padding:48px 26px 52px;text-align:center;box-shadow:0 0 34px -10px rgba(255,201,51,.45),inset 0 0 40px rgba(255,201,51,.04)}
+.pp-big h2{margin:0 0 18px;font:700 clamp(2rem,9vw,2.4rem)/1.15 "Chakra Petch",sans-serif;background:linear-gradient(180deg,#ffe58a,#f4b92b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:none}
+.pp-big p{margin:0 0 30px;font-size:1.12rem;line-height:1.75;color:#aab4d4}.pp-big p svg{width:1.05em;height:1.05em;vertical-align:-2px}
+.pp-tgc{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#2aa3e8;margin:0 auto 22px}.pp-tgc svg{width:26px;height:26px;fill:#fff}
+.pp-b{display:flex;align-items:center;justify-content:center;gap:12px;width:fit-content;min-width:150px;margin:14px auto 0;padding:15px 24px;border-radius:10px;border:1px solid #ffe07a;background:linear-gradient(180deg,#ffe488,#f1b41c);color:#1b1405;font-weight:700;font-size:1.12rem;text-decoration:none;box-shadow:0 0 22px -6px rgba(255,201,51,.6)}.pp-b svg{width:24px;height:24px;fill:#1b1405}.pp-b:first-of-type{margin-top:0}
+.pp-ft{margin:60px -21px 0;border-top:1px solid rgba(255,255,255,.1);background:#060c27;padding:34px 21px calc(34px + env(safe-area-inset-bottom))}
+.pp-ft .cp{display:flex;align-items:center;gap:12px;font-size:1.05rem;color:#dfe3f2}
+.pp-ft .lbl{display:block;margin:26px 0 14px;font:500 .8rem/1.4 var(--mono);letter-spacing:.28em;color:#8d98ba}
+.pp-ft .row{gap:12px}.pp-ft .pp-b{margin:0;padding:11px 18px;font-size:.95rem;gap:8px;min-width:0;border-radius:8px}.pp-ft .pp-b svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+<header><div class="w nav">
+<a class="logo" href="#top"><i class="lg" role="img" aria-label="Scalpin AI logo"></i><span><b>Scalpin AI</b><small>Precision trade control</small></span><span class="go" aria-hidden="true">→</span></a>
+<nav id="nav"><a href="#how">How it works</a><a href="#settings">Settings</a><a href="#download">Download</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div class="hb"><button class="btn p" data-buy>Buy now</button><a class="btn" href="/apk/scalpin-client-upload-signed-release.apk" download type="application/vnd.android.package-archive">Download app now</a></div>
+<button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main id="top">
+<div class="w hero">
+<span class="eb">Automated scalping</span>
+<h1>Precision scalping, <span class="g">fully automated.</span></h1>
+<p>Scalpin AI trades the small reversals markets make every few seconds. You set the size, limits and risk. The engine handles entries and exits, around the clock.</p>
+<div class="tags"><span><i>01</i>Control</span><span><i>02</i>Analyze</span><span><i>03</i>Execute</span></div>
+<div class="row"><a class="btn p" href="/apk/scalpin-client-upload-signed-release.apk" download type="application/vnd.android.package-archive">Download the app – free</a></div>
+<div class="hero-logo" role="img" aria-label="Scalpin AI emblem"></div>
+<div class="jw"><a class="jump" href="#how"><span><b>How it works</b><small>See what happens inside each trade</small></span><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></i></a></div>
+<div class="stats"><div><span class="mut">Risk controls</span><b>Custom</b></div><div><span class="mut">Trade cadence</span><b>Seconds</b></div><div><span class="mut">Platforms</span><b>MT4 · MT5 · cTrader</b></div></div>
+<div class="chart"><div class="row" style="justify-content:space-between"><b>Anatomy of a scalp</b><span class="mut">Illustration – not real trade data</span></div>
+<svg viewBox="0 0 640 260" role="img" aria-label="Price reverses, bot enters, take-profit is hit, cooldown starts">
+<line x1="190" x2="500" y1="70" y2="70" stroke="#ffd351" stroke-dasharray="6 6"/><text x="196" y="60" fill="#ffd351" font-size="13">Take profit +12 pips</text>
+<line x1="190" x2="500" y1="190" y2="190" stroke="#ff6b8a" stroke-dasharray="6 6"/><text x="196" y="210" fill="#ff6b8a" font-size="13">Stop loss −12 pips</text>
+<rect x="520" y="20" width="100" height="220" rx="12" fill="#ffffff08" stroke="#2b3560"/><text x="534" y="132" fill="#9aa8cc" font-size="13">Cooldown</text>
+<path id="pp" d="M10 80 L60 110 L110 150 L160 185 L190 130 L250 120 L300 95 L350 100 L420 66 L500 56" fill="none" stroke="#f3ecd6" stroke-width="2.5" stroke-dasharray="900" stroke-dashoffset="900" style="animation:draw 3.2s .3s forwards"/>
+<g font-size="12" fill="#1b1405" font-weight="700"><circle cx="160" cy="185" r="11" fill="#f3ecd6"/><text x="156" y="189">1</text><circle cx="190" cy="130" r="11" fill="#4db8ff" style="animation:pop 3s infinite"/><text x="186" y="134">2</text><circle cx="420" cy="66" r="11" fill="#ffd351"/><text x="416" y="70">3</text><circle cx="570" cy="60" r="11" fill="#9aa8cc"/><text x="566" y="64">4</text></g></svg>
+<small>1 Reversal detected · 2 Enter · 3 Take-profit hit · 4 Cooldown, then next setup. Win rate is the share of closed trades that ended in profit. A few larger losses can outweigh many small wins. Past results don’t guarantee future results.</small></div>
+</div>
+
+<section id="how"><div class="w" data-k="01 — How it works"><h2>From download to first trade in four steps.</h2><p class="mut">The app is free. An access code unlocks trading on your account.</p>
+<div class="steps">
+<div class="card"><span class="st">1</span><h3>Download the app</h3><p class="mut">Windows, macOS, iPhone, Android or the web app. No cost.</p><p><a href="#download">Go to downloads</a></p></div>
+<div class="card"><span class="st">2</span><h3>Get the app</h3><p class="mut">Pay once with BTC, ETH, USDT or USDC. Tell us your trading account so we can activate your access code on it.</p><p><a href="#pricing">Buy access code</a></p></div>
+<div class="card"><span class="st">3</span><h3>Sign in</h3><p class="mut">Enter your broker, platform, account number, server and access code. Your trading password is never needed.</p><p><a href="#signin">Sign-in guide</a></p></div>
+<div class="card"><span class="st">4</span><h3>Configure and start</h3><p class="mut">Set size, limits and risk, press Save, then switch the engine on. Watch every position live.</p><p><a href="#settings">Settings</a></p></div></div>
+<h2 style="margin-top:48px">Inside a trade, start to finish.</h2>
+<div class="steps"><div class="card"><h3>Scan</h3><p class="mut">Watches your selected instruments continuously while the engine is on.</p></div><div class="card"><h3>Detect</h3><p class="mut">Spots a short-lived pull-back or turn in price.</p></div><div class="card"><h3>Enter</h3><p class="mut">Opens a setup within seconds, split into one or more orders at your base lot.</p></div><div class="card"><h3>Protect and exit</h3><p class="mut">Every order gets a take-profit and stop-loss at the same distance. It closes when either is hit.</p></div><div class="card"><h3>Pause and repeat</h3><p class="mut">Waits out the cooldown, checks your limits, then looks for the next setup.</p></div></div>
+</div></section>
+
+<section id="settings"><div class="w" data-k="02 — Try the settings"><h2>Try the settings before you buy.</h2><p class="mut">Move the controls to see how size, limits and cadence combine. Figures are illustrative, assuming about 10 USD per pip per lot.</p>
+<div class="row" style="margin-top:18px"><button class="chip" data-p="1,1,60,2,1">Cautious</button><button class="chip" data-p="3,2,60,.5,2">Moderate</button><button class="chip" data-p="6,3,60,0,3">Active</button></div>
+<div class="sim"><div class="card">
+<label for="lot">Base lot (0.01–1,000)</label><input id="lot" type="number" min=".01" max="1000" step=".01" value=".01">
+<label for="bal">Reference balance (USD)</label><input id="bal" type="number" min="1" max="100000000" value="1000">
+<label for="ms">Max setups <span id="msv"></span></label><input id="ms" type="range" min="1" max="24" value="1">
+<label for="ops">Orders per setup <span id="opv"></span></label><input id="ops" type="range" min="1" max="10" value="1">
+<label for="tp">TP / SL distance, pips <span id="tpv"></span></label><input id="tp" type="range" min="1" max="2000" value="12">
+<label for="cd">Cooldown, minutes <span id="cdv"></span></label><input id="cd" type="range" min="0" max="30" step=".1" value="1">
+<label><input id="gs" type="checkbox" checked> Group splits (one setup counts once)</label>
+<label>Markets</label><div class="chips" id="mk"></div></div>
+<div class="card out"><h3>What this means</h3>
+<div><span>Capacity (positions open at once)</span><b id="o1"></b></div><div><span>Largest total lot open</span><b id="o2"></b></div>
+<div><span>New setups per hour, at most</span><b id="o3"></b></div><div><span>Loss if every position hits stop-loss</span><b id="o4"></b></div><div><span>That loss vs. balance</span><b id="o5"></b></div>
+<div id="warn"></div><p class="mut" style="margin-top:14px;font-size:.9rem">Start with the smallest lot your broker allows, 1–3 setups and one liquid market. Test on a demo account first. Changes in the real app apply only after you press Save settings.</p></div></div>
+<div id="guide"></div>
+</div></section>
+
+<section id="signin"><div class="w" data-k="03 — Using the app"><h2>Using the app once you’re signed in.</h2><p class="mut">Everything happens in one workspace with four tabs. Data refreshes every 3 seconds.</p>
+<div class="card" style="margin-top:40px"><h3 class="h3b">Signing in</h3><dl class="df">
+<div><dt>Broker</dt><dd>Your broker, e.g. IC Markets, Pepperstone, FTMO, Exness. Choose Other if it isn’t listed.</dd></div>
+<div><dt>Platform</dt><dd>MetaTrader 5, MetaTrader 4 or cTrader.</dd></div>
+<div><dt>Where the bot runs</dt><dd>Windows, macOS, iOS or Android.</dd></div>
+<div><dt>Account number</dt><dd>Your trading account login number.</dd></div>
+<div><dt>Server</dt><dd>Exactly as shown in your platform, e.g. <code>ICMarketsSC-Live</code>.</dd></div>
+<div><dt>Access code</dt><dd>Your access code. Account number, server and access code must match the account your access code was activated on.</dd></div></dl>
+<p class="mut sm">If the app says <b>Account not active</b>, your access code hasn’t been activated yet. Contact support with your order number.</p></div>
+<div class="tl">
+<div class="it"><span class="st">1</span><div><h3>Settings</h3><p>Adjust size, limits, risk and markets, then press <b>Save settings</b>. The side panel shows open setups, your setup limit, capacity and cooldown.</p></div></div>
+<div class="it"><span class="st">2</span><div><h3>Start the engine</h3><p>Press the power button. The status moves from <b>Warming up</b> to <b>Monitoring markets</b>. During a pause it shows <b>Cooldown</b> with a countdown.</p></div></div>
+<div class="it"><span class="st">3</span><div><h3>Overview</h3><p>Balance, equity, floating P/L and open positions, plus net P/L, win rate and wins versus losses for closed trades.</p></div></div>
+<div class="it"><span class="st">4</span><div><h3>Positions and History</h3><p>Every open position with its lot size, entry and current price, and every closed trade with its result.</p></div></div>
+<div class="it"><span class="st">5</span><div><h3>Stop</h3><p>Press the power button again and confirm. <b>Stopping closes the positions the bot manages.</b></p></div></div></div>
+<h2 style="margin-top:clamp(56px,13vw,96px)">Know before you start.</h2><p class="mut">What you need, how to read the numbers, and whether Scalpin AI suits you.</p>
+<div class="stack" style="margin-top:36px">
+<div class="card"><h3 class="h3b">What you need</h3><ul class="ck"><li>A MetaTrader 4, MetaTrader 5 or cTrader account with your broker. Demo accounts work too.</li><li>The free Scalpin AI app on Windows, macOS, iOS, Android or the web.</li><li>A lifetime access code, activated on that account.</li><li>Money you can afford to lose. Leveraged trading carries a high risk of loss.</li></ul></div>
+<div class="card"><h3 class="h3b">Reading the numbers</h3><dl class="df"><div><dt>Win rate</dt><dd>Share of closed trades that ended in profit. It says nothing about how big wins and losses are, so read it next to net P/L.</dd></div><div><dt>Net P/L</dt><dd>Total profit or loss from closed trades. This is the number that tells you whether it’s working.</dd></div><div><dt>Floating P/L</dt><dd>Unrealised profit or loss on positions that are still open.</dd></div><div><dt>Capacity</dt><dd>Open positions against your limit (Max setups × Orders per setup).</dd></div></dl></div>
+<div class="card"><h3 class="h3b">Is it right for you?</h3><p class="lb">A good fit if you</p><ul class="ck"><li>want rules-based, hands-off execution</li><li>will test on demo before going live</li><li>are comfortable reviewing results and adjusting settings</li></ul><p class="lb">Not a fit if you</p><ul class="ck bad"><li>need guaranteed income</li><li>can’t afford to lose the capital in the account</li><li>won’t check on positions or settings</li></ul></div></div>
+</div></section>
+
+<section id="download"><div class="w" data-k="04 — Download"><h2>Download Scalpin AI. It’s free.</h2><p class="mut">Install the app on any device. You’ll need an access code to sign in and trade.</p><div class="g" id="dl"></div>
+<p style="margin-top:24px" class="mut">Already downloaded? <a href="#pricing">Get your access code</a> to start trading.</p></div></section>
+
+<section id="pricing"><div class="w" data-k="05 — Pricing"><h2>One lifetime access code.</h2><p class="mut">No subscription and no renewals. Pay once in BTC, ETH, USDT or USDC and we activate your access code on your trading account.</p><div class="rows"><div class="r"><span class="n num">01</span><div><h3>Pay with crypto</h3><p>Choose BTC, ETH, USDT or USDC, add your trading account, then pay from any wallet or exchange.</p></div></div><div class="r"><span class="n num">02</span><div><h3>Payment checked on-chain</h3><p>We confirm the transfer. You can follow it live with your order tracking code.</p></div></div><div class="r"><span class="n num">03</span><div><h3>Access code activated and delivered</h3><p>Your access code is linked to your account number and server and sent to your email or WhatsApp, whichever you choose.</p></div></div><div class="r"><span class="n num">04</span><div><h3>Sign in and trade</h3><p>Enter the code in the app’s Access code field.</p></div></div></div>
+<div class="card price-card"><div class="top"><span class="mut">Scalpin AI</span><span class="bd">Lifetime</span></div><div class="price">$<span id="pr">150</span> <small>USD, one-time</small></div>
+<ul class="ck"><li>Lifetime access code, no renewals</li><li>Activation on your MT4, MT5 or cTrader account</li><li>Full access to every setting in this guide</li><li>Free app on every platform</li><li>Order tracking, email or WhatsApp delivery</li></ul>
+<button class="btn p" style="width:100%" data-buy>Buy access code</button>
+<div class="coins"><i style="background:#f7931a">₿</i><i style="background:#3a3a3e">Ξ</i><i style="background:#26a17b">₮</i><i style="background:#2775ca">$</i></div>
+<p class="mut sm">Pay with BTC, ETH, or USDT and USDC on four networks each, including Solana, TRON, BNB Chain, Base and Arbitrum. BTC and ETH are priced live and locked for 30 minutes. Network fees are separate.</p><p class="sm"><a href="#" id="trk">Track an order</a></p></div></div></section>
+
+<section id="faq"><div class="w" data-k="06 — Questions"><h2>Questions</h2><p class="mut">Can’t find an answer? <a href="https://t.me/scopeglobal" target="_blank" rel="noopener">Telegram support</a></p><div id="fq" style="margin-top:20px"></div></div></section>
+
+<section class="cta"><div class="w"><h2>Download free. Activate when you’re ready.</h2><div class="row" style="margin-top:32px"><a class="btn p" href="https://host-functional-link.netlify.app" target="_blank" rel="noopener">Download the app</a><a class="btn" href="https://host-functional-link.netlify.app" target="_blank" rel="noopener">Get the app</a></div>
+<div class="contact"><span class="lbl">CONTACT SUPPORT</span><h3>Need help? Connect on Telegram.</h3><p>Questions about checkout, activation or an existing order? Use our Telegram contact. Never share your password, seed phrase or private key.</p><a href="https://t.me/scopeglobal" target="_blank" rel="noopener">@scopeglobal ↗</a></div></div></section>
+</main>
+
+<footer><div class="w"><a class="logo" href="#top"><i class="lg" role="img" aria-label="Scalpin AI logo"></i><span><b>Scalpin AI</b></span></a>
+<nav><a href="#download">Download</a><a href="#pricing">Buy access code</a><a href="#" id="trk2">Track order</a><a href="#" id="terms">Terms &amp; privacy</a><a href="https://t.me/scopeglobal" target="_blank" rel="noopener">Telegram support</a></nav>
+<p>Risk disclosure: Trading foreign exchange, CFDs and other leveraged products carries a high level of risk and may not be suitable for everyone. You could lose more than your initial deposit. Automation does not remove that risk. Scalpin AI is software, not investment advice or a managed account. Figures on this page are for illustration and any performance figures are past results, which don’t guarantee future results.</p>
+<p style="margin-top:12px">© 2026 Scalpin AI</p></div></footer>
+
+<a class="tg" href="https://t.me/scopeglobal" target="_blank" rel="noopener"><i>✈</i><span><b>Telegram support</b><small>@scopeglobal</small></span><em>↗</em></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+<symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+</defs></svg>
+<div id="pay" role="dialog" aria-modal="true" aria-label="Check out" hidden>
+<button class="pp-x" id="ppx" aria-label="Back to site">✕</button>
+<div class="pp-in">
+<h1 class="pp-h">Check out our bots</h1>
+<section class="pp-card">
+<p class="pp-l">1. Choose your bot</p><div class="pp-bots" id="ppb"></div>
+<p class="pp-l">2. Pay with</p><div class="pp-pay" id="ppp"></div>
+</section>
+<section class="pp-big"><h2>Payment completed?</h2><p>After making payment, send your proof of payment to us on <svg style="fill:#25d366"><use href="#i-wa"/></svg> WhatsApp or <svg style="fill:#2aa3e8"><use href="#i-tg"/></svg> Telegram.</p>
+<a class="pp-b" data-wa target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="pp-b" data-tg target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a></section>
+<section class="pp-big"><div class="pp-tgc"><svg><use href="#i-tg"/></svg></div><h2>See payment reviews and feedback</h2><p>See payment reviews and feedback from some of our traders.</p>
+<a class="pp-b" data-tg="review" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a></section>
+<div class="pp-ft"><div class="cp"><i class="lg" role="img" aria-label="Scalpin AI logo"></i><span>© 2026 Scalpin AI</span></div><span class="lbl">CONTACT SUPPORT</span>
+<div class="row"><a class="pp-b" data-wa target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="pp-b" data-tg target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a></div></div>
+</div></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"><button class="x" aria-label="Close" onclick="dlg.close()">×</button><div id="dc"></div></dialog>
+
+<script>
+"use strict";
+/* ===== EDIT THESE ===== */
+const CONFIG={
+  price:150,
+  telegram:"scopeglobal",
+  whatsapp:"447403658299",   // your WhatsApp number, digits only with country code, e.g. 2547XXXXXXXX
+  bots:[                    // add or rename products here
+    {name:"Scalpin AI",price:150,desc:"Automated scalping bot. Lifetime access code."}
+  ],
+  webApp:"https://host-functional-link.netlify.app",
+  androidApk:"/apk/scalpin-client-upload-signed-release.apk",
+  api:"",                   // optional backend base URL: POST {api}/orders, GET {api}/orders/:code
+  addr:{                    // your receiving wallet addresses, key = COIN:Network
+    "BTC:Bitcoin":"bc1qcutdx4r2ggx4swd0gfgytm6e5nzcy9a3ycafm7","ETH:Ethereum":"",
+    "USDT:TRON":"TKZjExYcEZ9135LMrrFrq3st9KZYE2j2f2","USDT:BNB Chain":"","USDT:Solana":"","USDT:Arbitrum":"",
+    "USDC:Solana":"","USDC:Base":"","USDC:BNB Chain":"","USDC:Arbitrum":""}
+};
+const NETS={BTC:["Bitcoin"],ETH:["Ethereum"],USDT:["TRON","BNB Chain","Solana","Arbitrum"],USDC:["Solana","Base","BNB Chain","Arbitrum"]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("s"),2200)}
+const dlg=$("#dlg");function open(h){$("#dc").innerHTML=h;if(!dlg.open)dlg.showModal()}
+$("#pr").textContent=CONFIG.price;
+
+/* nav */
+const nav=$("#nav"),mb=$("#mb");
+mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕":"☰"};
+nav.onclick=e=>{if(e.target.tagName=="A"){nav.classList.remove("open");mb.textContent="☰"}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+$$("section[id]").forEach(s=>io.observe(s));
+
+/* simulator */
+const MK=["EURUSD","GBPUSD","USDJPY","XAUUSD","AUDUSD"];let on=new Set(["EURUSD"]);
+$("#mk").innerHTML=MK.map(m=>`<button class="chip" aria-pressed="${on.has(m)}">${m}</button>`).join("");
+$("#mk").onclick=e=>{const b=e.target.closest("button");if(!b)return;const m=b.textContent;if(on.has(m)){if(on.size==1)return toast("Keep at least one market on");on.delete(m)}else on.add(m);b.setAttribute("aria-pressed",on.has(m));calc()};
+function calc(){
+ const lot=Math.max(.01,Math.min(1000,+$("#lot").value||.01)),bal=Math.max(1,+$("#bal").value||1),ms=+$("#ms").value,op=+$("#ops").value,tp=+$("#tp").value,cd=+$("#cd").value,g=$("#gs").checked;
+ $("#msv").textContent=ms;$("#opv").textContent=op;$("#tpv").textContent=tp;$("#cdv").textContent=cd===0?"0 (no pause)":cd+" min";
+ const cap=g?ms*op:ms,lots=cap*lot,loss=lots*tp*10,pct=loss/bal*100;
+ $("#o1").textContent=cap+(g?` (${ms} × ${op})`:"");$("#o2").textContent=lots.toFixed(2)+" lots";
+ $("#o3").textContent=cd===0?"every few seconds":Math.floor(60/cd);$("#o4").textContent="$"+loss.toLocaleString(undefined,{maximumFractionDigits:0});$("#o5").textContent=pct.toFixed(1)+"%";
+ const w=[];if(pct>10)w.push("Full stop-out would cost over 10% of your balance. Consider a smaller lot or fewer positions.");if(tp<5)w.push("Very small TP/SL distances may be rejected by your broker, and spreads take a bigger share.");if(cd===0&&cap>6)w.push("No cooldown with high capacity gives the highest exposure.");if(on.size>2&&ms>3)w.push("Related markets often move together, so exposure stacks.");
+ const el=$("#warn");el.style.display=w.length?"block":"none";el.innerHTML=w.map(esc).join("<br>")}
+$$(".sim input").forEach(i=>i.addEventListener("input",calc));
+$$("[data-p]").forEach(b=>b.onclick=()=>{const[a,c,t,d,m]=b.dataset.p.split(",");$("#ms").value=a;$("#ops").value=c;$("#tp").value=12;$("#cd").value=d;on=new Set(MK.slice(0,+m));$$("#mk button").forEach(x=>x.setAttribute("aria-pressed",on.has(x.textContent)));calc()});calc();
+
+/* settings guide + FAQ */
+const G=[
+{n:"01",t:"Sizing",s:"How large each trade is",i:[
+{h:"Base lot",b:"0.01 – 1,000 lots",d:"The lot size the engine uses for each order it opens. It’s the main control over how much a single trade can win or lose.",r:"Bigger profit and bigger loss per trade, more margin in use. Losses grow just as fast as wins.",l:"Smaller swings in your balance and less margin used, so the account can absorb more trades.",x:"the smallest lot your broker allows, often 0.01, and raise it slowly once you trust the behaviour."},
+{h:"Reference balance",b:"1 – 100,000,000 USD",d:"The account balance your base lot is calibrated for. Base lot and reference balance together describe your sizing, for example 0.10 lots for a 10,000 USD account.",w:["If it doesn’t match your account","Your sizing no longer reflects the money you actually have. Update it after a meaningful deposit or withdrawal."],x:"your current account balance."}]},
+{n:"02",t:"Limits",s:"How much can be open at once",i:[
+{h:"Max setups",b:"1 – 24 setups",d:"The most setups the engine keeps open at the same time. A setup is one entry decision.",r:"More trades running in parallel and more opportunities taken, but more total exposure and margin.",l:"Fewer simultaneous trades and a smaller worst case if the market turns against all of them.",x:"1–3 setups while you learn how the engine behaves."},
+{h:"Orders per setup",b:"1 – 10 orders",d:"How many orders each setup is split into, opened together as a “split pack”.",r:"Each entry opens more positions, so exposure per signal multiplies.",l:"Simpler behaviour and less exposure per entry. At 1, each setup is a single order.",x:"1."},
+{h:"Capacity",b:"Max setups × Orders per setup",d:"Most positions open at once, e.g. 4 × 3 = 12 positions. The app shows open positions against this limit.",x:"checking this number before you press the power button."}]},
+{n:"03",t:"Risk",s:"How each trade ends, and how often you trade",i:[
+{h:"TP / SL distance",b:"1 – 2,000 pips",d:"The distance from entry to the take-profit and to the stop-loss on every order. Price has to travel this far before a trade closes in profit or at a loss.",r:"Trades stay open longer and each one wins or loses more. You’ll see fewer trades.",l:"Quicker, smaller trades and more of them. Spreads and commissions take a bigger share of each result, and very small values may be rejected by your broker.",x:"a distance comfortably above your broker’s minimum stop distance and typical spread for that market."},
+{h:"Cooldown",b:"0 – 1,440 minutes",d:"A pause before the engine opens new setups. This is how you set the trade cadence. 0.1 minutes is 6 seconds.",r:"Slower trading and fewer trades, useful in choppy or news-driven markets.",l:"Faster trading. At 0 there’s no pause, so the engine can trade every few seconds.",x:"0.5–1 minute, then shorten it once you’re comfortable."},
+{h:"Group splits",b:"On / Off",d:"Decides how split packs count toward Max setups.",rt:"On",lt:"Off",r:"All orders from one setup count as a single setup, so Max setups limits entries.",l:"Every order counts on its own, so Max setups limits individual orders. More conservative.",x:"On, the default."}]},
+{n:"04",t:"Instruments",s:"What the engine may trade",i:[
+{h:"Markets",b:"At least one",d:"The instruments the engine is allowed to trade, chosen from your broker’s watchlist. Tap a market in the app to switch it on or off.",rt:"Add markets",lt:"Remove markets",r:"More opportunities, but more exposure at once. Related markets, like several USD pairs, often move together.",l:"A tighter focus that’s easier to monitor. Liquid, low-spread markets suit scalping best.",x:"one or two liquid markets. Names follow your broker, e.g. EURUSD or XAUUSD.m."}]}];
+const bx=(a,b)=>`<div><h4>${a}</h4><p>${b}</p></div>`;
+const PR=[["Cautious",1,1,1,"2 min","1","One trade at a time, slow cadence"],["Moderate",3,2,6,"0.5 min","2","A few trades in parallel"],["Active",6,3,18,"0","3+","Trades every few seconds, highest exposure"]];
+$("#guide").innerHTML=`<h2>Every setting, and what it changes.</h2><p class="mut" style="max-width:52ch;font-size:1.1rem">These are the exact controls on the app’s Settings tab. Here’s what each one does and what happens when you raise or lower it.</p>`+G.map(g=>`<div class="gh"><span class="num mut">${g.n}</span><h2>${g.t}</h2><p class="mut">${g.s}</p></div>`+g.i.map(i=>`<div class="card sc"><div class="top"><h3>${i.h}</h3><span class="bd num">${i.b}</span></div><p class="mut">${i.d}</p><div class="rl">${i.r?bx("↑ "+(i.rt||"Raise it"),i.r)+bx("↓ "+(i.lt||"Lower it"),i.l):""}${i.w?bx("! "+i.w[0],i.w[1]):""}</div><p class="sw"><b>Start with</b> ${i.x}</p></div>`).join("")).join("")+`<div class="gh"><h2>How settings combine</h2><p class="mut">Illustrative starting profiles that show how the controls work together. They aren’t recommendations: size depends on your account, so set Base lot yourself and test on a demo account first.</p></div><div class="tw"><table><thead><tr><th>Profile</th><th>Max setups</th><th>Orders per setup</th><th>Capacity</th><th>Cooldown</th><th>Markets</th><th>Behaviour</th></tr></thead><tbody>`+PR.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+`</tbody></table></div><p class="mut sm" style="margin-top:20px">Changes apply only after you press <b>Save settings</b> in the app. <b>Reset</b> discards unsaved edits. Change one setting at a time so you can see its effect.</p>`;
+const FAQ=[["Is the app really free?","Yes. The app is free on every platform. An access code unlocks trading on your account."],["What does win rate mean?","The share of closed trades that ended in profit. A high win rate doesn’t mean overall profit, so read it next to net P/L."],["Which coins can I pay with?","BTC, ETH, USDT and USDC. USDT and USDC are accepted on four networks each, including Solana, TRON, BNB Chain, Base and Arbitrum."],["Is the access code really lifetime?","Yes. One payment, no subscription and no renewals."],["How do I get my access code after paying?","We confirm your payment on-chain, activate the code on your account number and server, then send it to your email or WhatsApp. Use your tracking code to follow progress."],["Do you need my trading password?","No. You only enter broker, platform, account number, server and access code. Never share your password, seed phrase or private key."],["Which brokers and platforms are supported?","MetaTrader 4, MetaTrader 5 and cTrader accounts with brokers such as IC Markets, Pepperstone, FTMO and Exness. Choose Other if yours isn’t listed."],["Can I change settings while it’s running?","Edit them any time, but they apply only after you press Save settings."],["Can I try it first?","Demo accounts work, so you can test with no real money. The app is free to download."],["Does it guarantee profits?","No. Trading leveraged products carries a high risk of loss and past results don’t guarantee future results."],["What are the refund and access code terms?","Your access code is tied to the account number and server you gave at purchase. Contact Telegram support with your order number for refund questions."]];
+$("#fq").innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+
+/* downloads */
+const ua=navigator.userAgent,me=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iPhone & iPad":/Mac/i.test(ua)?"macOS":/Win/i.test(ua)?"Windows":"";
+const P=[["Web app","Any modern browser"]];
+const IC={"Windows":'<svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M3 5l8-1.2v7.2H3zM12 3.7L21 2.4V11h-9zM3 12h8v7.2L3 18zM12 12h9v8.6L12 19.3z"/></svg>',"macOS":'<svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor"><path d="M16.4 12.7c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.2-2.800.8-3.500.8s-1.800-.8-3-.8C6.900 7.400 5.500 8.300 4.700 9.700c-1.600 2.800-.4 6.900 1.200 9.200.8 1.100 1.700 2.300 2.900 2.300 1.100 0 1.600-.7 3-.7s1.800.7 3 .7 2-1.100 2.800-2.200c.9-1.300 1.200-2.500 1.300-2.600-.1 0-2.500-1-2.500-3.700zM14.200 5.800c.6-.8 1.100-1.800.9-2.800-.9 0-2 .6-2.600 1.300-.6.700-1.100 1.700-.9 2.700 1 .1 2-.5 2.600-1.200z"/></svg>',"iPhone & iPad":'<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6.500" y="2" width="11" height="20" rx="2.500"/><path d="M11 19h2" stroke-linecap="round"/></svg>',"Android":'<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="9" width="14" height="10" rx="2.500"/><path d="M6 7a6 6 0 0112 0zM8 3.500L9.200 5M16 3.500L14.800 5"/></svg>',"Web app":'<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.500"/><ellipse cx="12" cy="12" rx="4" ry="9.500"/><path d="M2.500 12h19"/></svg>'};
+function dls(){const n=store.get("sb_notify",[]);$("#dl").innerHTML=P.map(p=>{const w=p[0]=="Web app",url=w?CONFIG.webApp:p[0]=="Android"?CONFIG.androidApk:"",live=!!url;return`<div class="card dl ${p[0]==me?"me":""}">${IC[p[0]]}<h3>${p[0]}</h3><p class="mut">${p[1]}</p>`+(live?`<a class="btn p" style="width:100%" href="${esc(url)}" ${w?'target="_blank" rel="noopener">Open web app':'download>Download'}</a>`:n.includes(p[0])?`<p class="on-list">You’re on the list</p>`:`<p class="mut">Link coming soon.</p><button class="btn" data-n="${p[0]}">Notify me</button>`)+"</div>"}).join("")}
+$("#dl").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const em=prompt("Email or WhatsApp number for the launch message:");if(!em)return;const n=store.get("sb_notify",[]);n.push(b.dataset.n);store.set("sb_notify",n);store.set("sb_contact",em);dls();toast("We’ll tell you when "+b.dataset.n+" is live");if(CONFIG.api)fetch(CONFIG.api+"/notify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({platform:b.dataset.n,contact:em})}).catch(()=>{})};dls();
+
+/* checkout */
+let rates={};async function loadRates(){try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd");const j=await r.json();rates={BTC:j.bitcoin.usd,ETH:j.ethereum.usd}}catch{rates={}}}
+const amt=c=>c=="BTC"||c=="ETH"?(rates[c]?(CONFIG.price/rates[c]).toFixed(c=="BTC"?6:5)+" "+c:null):CONFIG.price.toFixed(2)+" "+c;
+function checkout(){
+ const d={step:0,runs:""},R=[["Windows","Windows"],["macOS","macOS"],["iOS","iPhone & iPad"],["Android","Android"]];
+ const sel=(id,ph,o,ic)=>`<div class="fld"><span>${ic}</span><select id="${id}"><option value="" disabled selected>${ph}</option>${o.map(x=>`<option>${x}</option>`).join("")}</select></div>`;
+ open(`<span class="eb2">Authorized client access</span><h2 style="font-size:2rem;margin:10px 0 8px">Buy access code</h2><p class="mut">$${CONFIG.price} USD, lifetime. We never need your trading password.</p><div class="bars"><i class="on"></i><i></i></div>
+ <form id="cf" novalidate><div id="s0"><p class="step">01 / Environment</p><label>Broker</label>${sel("br","Select broker",["IC Markets","Pepperstone","FTMO","Exness","Other"],"⌂")}<label>Platform</label>${sel("pl","Select platform",["MetaTrader 5","MetaTrader 4","cTrader"],"◈")}<label>Where is the bot running?</label><div class="tiles">${R.map(r=>`<button type="button" class="tile" data-r="${r[0]}">${IC[r[1]]}${r[0]}</button>`).join("")}</div></div>
+ <div id="s1" hidden><p class="step">02 / Account and payment</p><label>Account number</label><input id="ac" type="text" inputmode="numeric" autocomplete="off"><label>Server</label><input id="sv" type="text" placeholder="e.g. ICMarketsSC-Live"><label>Send my access code by</label><select id="dv"><option>Email</option><option>WhatsApp</option></select><label>Email or WhatsApp number</label><input id="ct" type="text"><label>Coin</label><select id="coin">${Object.keys(NETS).map(c=>`<option>${c}</option>`).join("")}</select><label>Network</label><select id="net"></select></div>
+ <div class="nxt"><button type="button" class="btn" id="bk" disabled>← Back</button><button class="btn p" id="nx">Continue →</button></div></form>`);
+ const go=n=>{d.step=n;$("#s0").hidden=!!n;$("#s1").hidden=!n;$$(".bars i").forEach((b,i)=>b.classList.toggle("on",i<=n));$("#bk").disabled=!n;$("#nx").textContent=n?"Continue to payment →":"Continue →";dlg.scrollTop=0};
+ $$(".tile").forEach(t=>t.onclick=()=>{d.runs=t.dataset.r;$$(".tile").forEach(x=>x.classList.toggle("on",x==t))});
+ $("#bk").onclick=()=>go(0);
+ const f=()=>$("#net").innerHTML=NETS[$("#coin").value].map(n=>`<option>${n}</option>`).join("");f();$("#coin").onchange=f;loadRates();
+ $("#cf").onsubmit=async e=>{e.preventDefault();
+  if(!d.step){if(!$("#br").value||!$("#pl").value)return toast("Select your broker and platform");if(!d.runs)return toast("Choose where the bot is running");return go(1)}
+  const ac=$("#ac").value.trim(),sv=$("#sv").value.trim(),ct=$("#ct").value.trim();
+  if(!/^\d{4,15}$/.test(ac))return toast("Enter your account number, digits only");if(!sv||!ct)return toast("Fill in your server and contact");
+  await loadRates();const o={id:"SA-"+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase(),coin:$("#coin").value,net:$("#net").value,broker:$("#br").value,platform:$("#pl").value,runsOn:d.runs,account:ac,server:sv,via:$("#dv").value,contact:ct,created:Date.now(),status:0};o.amount=amt(o.coin);const l=store.get("sb_orders",[]);l.push(o);store.set("sb_orders",l);if(CONFIG.api)fetch(CONFIG.api+"/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).catch(()=>{});pay(o)}}
+function pay(o){const a=CONFIG.addr[o.coin+":"+o.net],fixed=o.coin=="BTC"||o.coin=="ETH";
+ const msg=encodeURIComponent(`Order ${o.id}\nCoin: ${o.coin} (${o.net})\nAccount: ${o.account} / ${o.server}\nPlatform: ${o.platform}`);
+ open(`<h2 style="font-size:1.6rem">Pay ${esc(o.amount||"$"+CONFIG.price)}</h2><p class="mut">Order <b class="num">${o.id}</b> – save this tracking code.</p>
+ ${a?`<p>Send exactly the amount to this ${esc(o.net)} address:</p><div class="addr num" id="ad">${esc(a)}</div><button class="btn" id="cp">Copy address</button>`:`<div class="addr">Payment address isn’t set up yet. Message support on Telegram with your order code and we’ll send it.</div>`}
+ ${fixed?`<p class="mut" style="margin-top:10px">Price locked for <b id="cdn" class="num">30:00</b>. Network fees are separate.</p>`:`<p class="mut" style="margin-top:10px">Network fees are separate. Make sure you use the ${esc(o.net)} network.</p>`}
+ <label>Transaction hash (optional)</label><input id="tx" type="text"><div class="row" style="margin-top:16px"><button class="btn p" id="ip">I’ve paid</button><a class="btn" target="_blank" rel="noopener" href="https://t.me/${CONFIG.telegram}?text=${msg}">Send order to support</a></div>`);
+ $("#cp")&&($("#cp").onclick=()=>{navigator.clipboard.writeText(a).then(()=>toast("Address copied"),()=>toast("Copy failed – select it manually"))});
+ if(fixed){clearInterval(pay.t);const end=o.created+18e5;pay.t=setInterval(()=>{const s=Math.max(0,Math.round((end-Date.now())/1e3)),c=$("#cdn");if(!c||!dlg.open){clearInterval(pay.t);return}c.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(!s){c.textContent="expired – reopen to refresh price";clearInterval(pay.t)}},1e3)}
+ $("#ip").onclick=()=>{upd(o.id,1,{tx:$("#tx").value.trim()});toast("Payment reported. We’ll verify it on-chain.");track(o.id)}}
+function upd(id,s,x){const l=store.get("sb_orders",[]),o=l.find(i=>i.id==id);if(o){o.status=s;Object.assign(o,x);store.set("sb_orders",l)}}
+const ST=["Awaiting payment","Payment reported – checking on-chain","Payment confirmed – activating access code","Access code delivered"];
+async function track(id){let o=store.get("sb_orders",[]).find(i=>i.id==id);if(CONFIG.api&&id){try{const r=await fetch(CONFIG.api+"/orders/"+encodeURIComponent(id));if(r.ok)o=await r.json()}catch{}}
+ open(`<h2 style="font-size:1.6rem">Track order</h2><form id="tf" style="display:flex;gap:8px"><input id="tc" type="text" placeholder="SA-XXXXXXXX" value="${esc(id||"")}"><button class="btn p">Check</button></form>`+(id?(o?`<div class="prog">${ST.map((_,i)=>`<i class="${i<=o.status?"on":""}"></i>`).join("")}</div><p><b>${ST[o.status]}</b></p><p class="mut">${esc(o.coin)} · ${esc(o.platform)} · account ${esc(o.account)}</p>`:`<p style="margin-top:14px" class="mut">No order found for that code on this device. Check the code, or message support.</p>`):""));
+ $("#tf").onsubmit=e=>{e.preventDefault();track($("#tc").value.trim().toUpperCase())}}
+["#trk","#trk2"].forEach(s=>$(s).onclick=e=>{e.preventDefault();const l=store.get("sb_orders",[]);track(l.length?l[l.length-1].id:"")});
+$("#terms").onclick=e=>{e.preventDefault();open(`<h2 style="font-size:1.6rem">Terms &amp; privacy</h2><p class="mut">Scalpin AI is software, not investment advice or a managed account. Trading leveraged products carries a high risk of loss. Access codes are linked to the account number and server provided at purchase. We use the details you submit only to activate and deliver your access code and to support you. We never ask for your trading password, seed phrase or private key.</p>`)};
+
+/* ===== buy page ===== */
+const PAY=$("#pay"),WA=n=>`<svg><use href="#i-wa"/></svg>`,TG=`<svg><use href="#i-tg"/></svg>`;
+const MTHD=[
+ ["Remitly",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#1f3bd6"/><path d="M11 14h22v16H11z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25l5-5 3 3 4-4 4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
+ ["Revolut",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#000"/><text x="22" y="26" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="22">R</text><text x="22" y="37" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="8">Revolut</text></svg>'],
+ ["Taptap Send",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M12 16c6-8 14-8 20 0-4-2-9-2-12 2z" fill="#1f9d55"/><text x="22" y="32" text-anchor="middle" fill="#1b3a2a" font-family="Arial,sans-serif" font-weight="700" font-size="9">Taptap</text></svg>'],
+ ["Skrill",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#7a1a9a"/><text x="22" y="27" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="12">Skrill</text></svg>'],
+ ["Western Union",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M6 14l8 18 6-12 6 12 8-18-6 0-3 8-5-10-5 10-3-8z" fill="#ffd400" stroke="#1b1405" stroke-width="1.4" stroke-linejoin="round"/></svg>']];
+const CRY=[["Bitcoin (BTC)","BTC:Bitcoin",'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#f7931a"/><text x="22" y="30" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="24">₿</text></svg>'],
+ ["USDT (TRC-20)","USDT:TRON",'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#26a17b"/><path d="M12 13h20v4h-8v3c5 .3 8 1.2 8 2.3s-3 2-8 2.3V33h-4v-8.4c-5-.3-8-1.2-8-2.3s3-2 8-2.3v-3h-8z" fill="#fff"/></svg>']];
+let pick=0;
+const pmsg=m=>{const b=CONFIG.bots[pick];return`Hello, I'd like to buy ${b.name} ($${b.price}).`+(m?` Payment method: ${m}.`:"")};
+const waU=t=>`https://wa.me/${CONFIG.whatsapp||""}?text=${encodeURIComponent(t)}`,tgU=t=>`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(t)}`;
+function links(){
+ $$("#pay [data-wa]").forEach(a=>a.href=waU(a.dataset.m?pmsg(a.dataset.m):a.closest(".pp-big")?"Hello, I've made my payment. Here is my proof of payment for "+CONFIG.bots[pick].name+".":pmsg()));
+ $$("#pay [data-tg]").forEach(a=>a.href=a.dataset.tg=="review"?"https://t.me/"+CONFIG.telegram:tgU(a.dataset.m?pmsg(a.dataset.m):a.closest(".pp-big")?"Hello, I've made my payment. Here is my proof of payment for "+CONFIG.bots[pick].name+".":pmsg()))}
+function renderPay(){
+ $("#ppb").innerHTML=CONFIG.bots.map((b,i)=>`<label class="pp-o${i==pick?" on":""}"><input type="radio" name="bot" value="${i}"${i==pick?" checked":""}><i class="pp-r"></i><span><b>${esc(b.name)} — $${b.price}</b><small>${esc(b.desc)}</small></span></label>`).join("");
+ $("#ppp").innerHTML=CRY.map(c=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic">${c[2]}</i><b>${c[0]}</b><button type="button" class="pp-sa" data-a="${c[1]}">Show address</button></div><div class="pp-ad" hidden></div></div>`).join("")
+ +MTHD.map(m=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic sq">${m[1]}</i><b>${m[0]}</b></div><div class="pp-gd"><a class="pp-gt" data-wa data-m="${m[0]}" target="_blank" rel="noopener">Get details</a><a class="pp-c wa" data-wa data-m="${m[0]}" target="_blank" rel="noopener" aria-label="${m[0]} details on WhatsApp"><svg><use href="#i-wa"/></svg></a><a class="pp-c pt" data-tg data-m="${m[0]}" target="_blank" rel="noopener" aria-label="${m[0]} details on Telegram"><svg><use href="#i-tg"/></svg></a></div></div>`).join("");
+ links()}
+$("#ppb").onchange=e=>{pick=+e.target.value;$$("#ppb .pp-o").forEach((o,i)=>o.classList.toggle("on",i==pick));links()};
+$("#ppp").onclick=e=>{const b=e.target.closest(".pp-sa"),c=e.target.closest(".pp-cp");
+ if(c){navigator.clipboard.writeText(c.dataset.v).then(()=>toast("Address copied"),()=>toast("Copy failed – select it manually"));return}
+ if(!b)return;const box=b.closest(".pp-p").querySelector(".pp-ad"),a=CONFIG.addr[b.dataset.a];
+ if(box.hidden){box.innerHTML=a?`<span>${esc(a)}</span><button type="button" class="pp-cp" data-v="${esc(a)}">Copy address</button>`:"Address not available yet. Message us on WhatsApp or Telegram and we’ll send it.";box.hidden=false;b.textContent="Hide address"}else{box.hidden=true;b.textContent="Show address"}};
+function showPay(){renderPay();PAY.hidden=false;PAY.scrollTop=0;document.documentElement.classList.add("lock")}
+function hidePay(){PAY.hidden=true;document.documentElement.classList.remove("lock")}
+function openPay(){try{history.pushState({pay:1},"","#buy")}catch{}showPay()}
+$("#ppx").onclick=()=>{if(history.state&&history.state.pay)history.back();else{try{history.replaceState(null,"",location.pathname+location.search)}catch{}hidePay()}};
+addEventListener("popstate",()=>location.hash=="#buy"?showPay():hidePay());
+addEventListener("keydown",e=>{if(e.key=="Escape"&&!PAY.hidden)$("#ppx").click()});
+if(location.hash=="#buy")showPay();
+$$("[data-buy]").forEach(b=>b.onclick=openPay);
+</script>
+</body>
+</html>
