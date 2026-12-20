@@ -265,29 +265,49 @@ html.lock{overflow:hidden}#toast{z-index:200}
 
 <script>
 "use strict";
-/* ===== EDIT THESE ===== */
+const SB={url:__SUPABASE_URL_JSON__,key:__SUPABASE_ANON_KEY_JSON__};
 const CONFIG={
-  price:150,
-  telegram:"scopeglobal",
-  whatsapp:"447403658299",   // your WhatsApp number, digits only with country code, e.g. 2547XXXXXXXX
-  bots:[                    // add or rename products here
-    {name:"Scalpin AI",price:150,desc:"Automated scalping bot. Lifetime access code."}
-  ],
-  webApp:"https://host-functional-link.netlify.app",
-  androidApk:"apk/scalpin.apk",
-  api:"",                   // optional backend base URL: POST {api}/orders, GET {api}/orders/:code
-  addr:{                    // your receiving wallet addresses, key = COIN:Network
-    "BTC:Bitcoin":"bc1qcutdx4r2ggx4swd0gfgytm6e5nzcy9a3ycafm7","ETH:Ethereum":"",
+  price:150,telegram:"scopeglobal",whatsapp:"447403658299",
+  bots:[{name:"Scalpin AI",price:150,desc:"Automated scalping bot. Lifetime access code."}],
+  webApp:"https://host-functional-link.netlify.app",androidApk:"apk/scalpin.apk",api:"",
+  addr:{"BTC:Bitcoin":"bc1qcutdx4r2ggx4swd0gfgytm6e5nzcy9a3ycafm7","ETH:Ethereum":"",
     "USDT:TRON":"TKZjExYcEZ9135LMrrFrq3st9KZYE2j2f2","USDT:BNB Chain":"","USDT:Solana":"","USDT:Arbitrum":"",
-    "USDC:Solana":"","USDC:Base":"","USDC:BNB Chain":"","USDC:Arbitrum":""}
+    "USDC:Solana":"","USDC:Base":"","USDC:BNB Chain":"","USDC:Arbitrum":""},
+  crypto_enabled:["BTC:Bitcoin","USDT:TRON"],
+  methods:[{id:"remitly",name:"Remitly",instructions:"",enabled:true},{id:"revolut",name:"Revolut",instructions:"",enabled:true},
+    {id:"taptap-send",name:"Taptap Send",instructions:"",enabled:true},{id:"skrill",name:"Skrill",instructions:"",enabled:true},
+    {id:"western-union",name:"Western Union",instructions:"",enabled:true}]
 };
-const NETS={BTC:["Bitcoin"],ETH:["Ethereum"],USDT:["TRON","BNB Chain","Solana","Arbitrum"],USDC:["Solana","Base","BNB Chain","Arbitrum"]};
+let BROKERS=["Other","PUPrime","Exness","IC Markets","XM","FBS","HFM","Pepperstone"],PLATFORMS=["MetaTrader 5","MetaTrader 4","cTrader"],NETS={},MTHD=[],CRY=[];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("s"),2200)}
 const dlg=$("#dlg");function open(h){$("#dc").innerHTML=h;if(!dlg.open)dlg.showModal()}
 $("#pr").textContent=CONFIG.price;
+function refreshPaymentOptions(){
+ NETS={};CRY=[];
+ for(const key of CONFIG.crypto_enabled){const pair=key.split(":"),coin=pair[0],network=pair[1];if(!network||!["BTC","ETH","USDT","USDC"].includes(coin))continue;if(!NETS[coin])NETS[coin]=[];if(!NETS[coin].includes(network))NETS[coin].push(network);
+  const label=CRYPTO_LABELS[key]||`${coin} · ${network}`,icon=CRYPTO_ICONS[coin]||CRYPTO_ICONS.other;CRY.push([label,key,icon])}
+ MTHD=CONFIG.methods.filter(m=>m.enabled).map(m=>[m.name,METHOD_ICONS[m.id]||METHOD_ICONS.other,m.id,m.instructions]);
+}
+async function loadPublicConfig(){
+ if(!/^https:\/\//.test(SB.url)||!SB.key)throw new Error("Supabase website settings are not configured.");
+ const r=await fetch(SB.url+"/rest/v1/app_config?id=eq.public&select=broker_options,platform_options,payment_config",{headers:{apikey:SB.key}});
+ if(!r.ok)throw new Error("Website settings could not be loaded.");
+ const rows=await r.json();if(!rows.length)throw new Error("Public website settings are missing.");
+ const row=rows[0],p=row.payment_config||{};
+ if(Array.isArray(row.broker_options)){const options=[...new Set(row.broker_options.filter(x=>typeof x=="string"&&x.trim()).map(x=>x.trim()))];if(options.length)BROKERS=options}
+ if(Array.isArray(row.platform_options)){const options=[...new Set(row.platform_options.filter(x=>typeof x=="string"&&x.trim()).map(x=>x.trim()))];if(options.length)PLATFORMS=options}
+ if(Number.isFinite(+p.price)&&+p.price>0)CONFIG.price=+p.price;
+ if(typeof p.telegram=="string")CONFIG.telegram=p.telegram.replace(/^@/,"");
+ if(typeof p.whatsapp=="string")CONFIG.whatsapp=p.whatsapp.replace(/\D/g,"");
+ if(p.addresses&&typeof p.addresses=="object")CONFIG.addr={...CONFIG.addr,...Object.fromEntries(Object.entries(p.addresses).filter(([,v])=>typeof v=="string"))};
+ if(Array.isArray(p.crypto_enabled))CONFIG.crypto_enabled=p.crypto_enabled.filter(k=>typeof k=="string"&&CONFIG.addr[k]);
+ if(Array.isArray(p.methods))CONFIG.methods=p.methods.filter(m=>m&&typeof m.id=="string"&&typeof m.name=="string").map(m=>({id:m.id,name:m.name,instructions:typeof m.instructions=="string"?m.instructions:"",enabled:!!m.enabled}));
+ CONFIG.bots.forEach(b=>b.price=CONFIG.price);$("#pr").textContent=CONFIG.price;
+ refreshPaymentOptions();
+}
 
 /* nav */
 const nav=$("#nav"),mb=$("#mb");
@@ -329,7 +349,7 @@ const G=[
 const bx=(a,b)=>`<div><h4>${a}</h4><p>${b}</p></div>`;
 const PR=[["Cautious",1,1,1,"2 min","1","One trade at a time, slow cadence"],["Moderate",3,2,6,"0.5 min","2","A few trades in parallel"],["Active",6,3,18,"0","3+","Trades every few seconds, highest exposure"]];
 $("#guide").innerHTML=`<h2>Every setting, and what it changes.</h2><p class="mut" style="max-width:52ch;font-size:1.1rem">These are the exact controls on the app’s Settings tab. Here’s what each one does and what happens when you raise or lower it.</p>`+G.map(g=>`<div class="gh"><span class="num mut">${g.n}</span><h2>${g.t}</h2><p class="mut">${g.s}</p></div>`+g.i.map(i=>`<div class="card sc"><div class="top"><h3>${i.h}</h3><span class="bd num">${i.b}</span></div><p class="mut">${i.d}</p><div class="rl">${i.r?bx("↑ "+(i.rt||"Raise it"),i.r)+bx("↓ "+(i.lt||"Lower it"),i.l):""}${i.w?bx("! "+i.w[0],i.w[1]):""}</div><p class="sw"><b>Start with</b> ${i.x}</p></div>`).join("")).join("")+`<div class="gh"><h2>How settings combine</h2><p class="mut">Illustrative starting profiles that show how the controls work together. They aren’t recommendations: size depends on your account, so set Base lot yourself and test on a demo account first.</p></div><div class="tw"><table><thead><tr><th>Profile</th><th>Max setups</th><th>Orders per setup</th><th>Capacity</th><th>Cooldown</th><th>Markets</th><th>Behaviour</th></tr></thead><tbody>`+PR.map(r=>"<tr>"+r.map(c=>`<td>${c}</td>`).join("")+"</tr>").join("")+`</tbody></table></div><p class="mut sm" style="margin-top:20px">Changes apply only after you press <b>Save settings</b> in the app. <b>Reset</b> discards unsaved edits. Change one setting at a time so you can see its effect.</p>`;
-const FAQ=[["Is the app really free?","Yes. The app is free on every platform. An access code unlocks trading on your account."],["What does win rate mean?","The share of closed trades that ended in profit. A high win rate doesn’t mean overall profit, so read it next to net P/L."],["Which coins can I pay with?","BTC, ETH, USDT and USDC. USDT and USDC are accepted on four networks each, including Solana, TRON, BNB Chain, Base and Arbitrum."],["Is the access code really lifetime?","Yes. One payment, no subscription and no renewals."],["How do I get my access code after paying?","We confirm your payment on-chain, activate the code on your account number and server, then send it to your email or WhatsApp. Use your tracking code to follow progress."],["Do you need my trading password?","No. You only enter broker, platform, account number, server and access code. Never share your password, seed phrase or private key."],["Which brokers and platforms are supported?","MetaTrader 4, MetaTrader 5 and cTrader accounts with brokers such as IC Markets, Pepperstone, FTMO and Exness. Choose Other if yours isn’t listed."],["Can I change settings while it’s running?","Edit them any time, but they apply only after you press Save settings."],["Can I try it first?","Demo accounts work, so you can test with no real money. The app is free to download."],["Does it guarantee profits?","No. Trading leveraged products carries a high risk of loss and past results don’t guarantee future results."],["What are the refund and access code terms?","Your access code is tied to the account number and server you gave at purchase. Contact Telegram support with your order number for refund questions."]];
+const FAQ=[["Is the app really free?","Yes. The app is free on every platform. An access code unlocks trading on your account."],["What does win rate mean?","The share of closed trades that ended in profit. A high win rate doesn’t mean overall profit, so read it next to net P/L."],["Which coins can I pay with?","Check the checkout panel for the currently enabled coins and networks."],["Is the access code really lifetime?","Yes. One payment, no subscription and no renewals."],["How do I get my access code after paying?","We confirm your payment on-chain, activate the code on your account number and server, then send it to your email or WhatsApp. Use your tracking code to follow progress."],["Do you need my trading password?","No. You only enter broker, platform, account number, server and access code. Never share your password, seed phrase or private key."],["Which brokers and platforms are supported?","The available brokers and platforms are shown in checkout and are maintained by the administrator."],["Can I change settings while it’s running?","Edit them any time, but they apply only after you press Save settings."],["Can I try it first?","Demo accounts work, so you can test with no real money. The app is free to download."],["Does it guarantee profits?","No. Trading leveraged products carries a high risk of loss and past results don’t guarantee future results."],["What are the refund and access code terms?","Your access code is tied to the account number and server you gave at purchase. Contact Telegram support with your order number for refund questions."]];
 $("#fq").innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
 
 /* downloads */
@@ -342,17 +362,18 @@ $("#dl").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const em=
 /* checkout */
 let rates={};async function loadRates(){try{const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd");const j=await r.json();rates={BTC:j.bitcoin.usd,ETH:j.ethereum.usd}}catch{rates={}}}
 const amt=c=>c=="BTC"||c=="ETH"?(rates[c]?(CONFIG.price/rates[c]).toFixed(c=="BTC"?6:5)+" "+c:null):CONFIG.price.toFixed(2)+" "+c;
-function checkout(){
+async function checkout(){
+ if(!await publicConfigPromise){toast("Checkout settings are unavailable. Please try again later.");return}
  const d={step:0,runs:""},R=[["Windows","Windows"],["macOS","macOS"],["iOS","iPhone & iPad"],["Android","Android"]];
- const sel=(id,ph,o,ic)=>`<div class="fld"><span>${ic}</span><select id="${id}"><option value="" disabled selected>${ph}</option>${o.map(x=>`<option>${x}</option>`).join("")}</select></div>`;
+ const sel=(id,ph,o,ic)=>`<div class="fld"><span>${ic}</span><select id="${id}"><option value="" disabled selected>${ph}</option>${o.map(x=>`<option>${esc(x)}</option>`).join("")}</select></div>`;
  open(`<span class="eb2">Authorized client access</span><h2 style="font-size:2rem;margin:10px 0 8px">Buy access code</h2><p class="mut">$${CONFIG.price} USD, lifetime. We never need your trading password.</p><div class="bars"><i class="on"></i><i></i></div>
- <form id="cf" novalidate><div id="s0"><p class="step">01 / Environment</p><label>Broker</label>${sel("br","Select broker",["IC Markets","Pepperstone","FTMO","Exness","Other"],"⌂")}<label>Platform</label>${sel("pl","Select platform",["MetaTrader 5","MetaTrader 4","cTrader"],"◈")}<label>Where is the bot running?</label><div class="tiles">${R.map(r=>`<button type="button" class="tile" data-r="${r[0]}">${IC[r[1]]}${r[0]}</button>`).join("")}</div></div>
+ <form id="cf" novalidate><div id="s0"><p class="step">01 / Environment</p><label>Broker</label>${sel("br","Select broker",BROKERS,"⌂")}<label>Platform</label>${sel("pl","Select platform",PLATFORMS,"◈")}<label>Where is the bot running?</label><div class="tiles">${R.map(r=>`<button type="button" class="tile" data-r="${r[0]}">${IC[r[1]]}${r[0]}</button>`).join("")}</div></div>
  <div id="s1" hidden><p class="step">02 / Account and payment</p><label>Account number</label><input id="ac" type="text" inputmode="numeric" autocomplete="off"><label>Server</label><input id="sv" type="text" placeholder="e.g. ICMarketsSC-Live"><label>Send my access code by</label><select id="dv"><option>Email</option><option>WhatsApp</option></select><label>Email or WhatsApp number</label><input id="ct" type="text"><label>Coin</label><select id="coin">${Object.keys(NETS).map(c=>`<option>${c}</option>`).join("")}</select><label>Network</label><select id="net"></select></div>
  <div class="nxt"><button type="button" class="btn" id="bk" disabled>← Back</button><button class="btn p" id="nx">Continue →</button></div></form>`);
  const go=n=>{d.step=n;$("#s0").hidden=!!n;$("#s1").hidden=!n;$$(".bars i").forEach((b,i)=>b.classList.toggle("on",i<=n));$("#bk").disabled=!n;$("#nx").textContent=n?"Continue to payment →":"Continue →";dlg.scrollTop=0};
  $$(".tile").forEach(t=>t.onclick=()=>{d.runs=t.dataset.r;$$(".tile").forEach(x=>x.classList.toggle("on",x==t))});
  $("#bk").onclick=()=>go(0);
- const f=()=>$("#net").innerHTML=NETS[$("#coin").value].map(n=>`<option>${n}</option>`).join("");f();$("#coin").onchange=f;loadRates();
+ const f=()=>$("#net").innerHTML=(NETS[$("#coin").value]||[]).map(n=>`<option>${esc(n)}</option>`).join("");f();$("#coin").onchange=f;loadRates();
  $("#cf").onsubmit=async e=>{e.preventDefault();
   if(!d.step){if(!$("#br").value||!$("#pl").value)return toast("Select your broker and platform");if(!d.runs)return toast("Choose where the bot is running");return go(1)}
   const ac=$("#ac").value.trim(),sv=$("#sv").value.trim(),ct=$("#ct").value.trim();
@@ -377,24 +398,33 @@ $("#terms").onclick=e=>{e.preventDefault();open(`<h2 style="font-size:1.6rem">Te
 
 /* ===== buy page ===== */
 const PAY=$("#pay"),WA=n=>`<svg><use href="#i-wa"/></svg>`,TG=`<svg><use href="#i-tg"/></svg>`;
-const MTHD=[
- ["Remitly",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#1f3bd6"/><path d="M11 14h22v16H11z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 25l5-5 3 3 4-4 4 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'],
- ["Revolut",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#000"/><text x="22" y="26" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="22">R</text><text x="22" y="37" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-size="8">Revolut</text></svg>'],
- ["Taptap Send",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M12 16c6-8 14-8 20 0-4-2-9-2-12 2z" fill="#1f9d55"/><text x="22" y="32" text-anchor="middle" fill="#1b3a2a" font-family="Arial,sans-serif" font-weight="700" font-size="9">Taptap</text></svg>'],
- ["Skrill",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#7a1a9a"/><text x="22" y="27" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="800" font-size="12">Skrill</text></svg>'],
- ["Western Union",'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M6 14l8 18 6-12 6 12 8-18-6 0-3 8-5-10-5 10-3-8z" fill="#ffd400" stroke="#1b1405" stroke-width="1.4" stroke-linejoin="round"/></svg>']];
-const CRY=[["Bitcoin (BTC)","BTC:Bitcoin",'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#f7931a"/><text x="22" y="30" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="700" font-size="24">₿</text></svg>'],
- ["USDT (TRC-20)","USDT:TRON",'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#26a17b"/><path d="M12 13h20v4h-8v3c5 .3 8 1.2 8 2.3s-3 2-8 2.3V33h-4v-8.4c-5-.3-8-1.2-8-2.3s3-2 8-2.3v-3h-8z" fill="#fff"/></svg>']];
+const METHOD_ICONS={
+ remitly:'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#1f3bd6"/><path d="M11 14h22v16H11z" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M14 25l5-5 3 3 4-4 4 4" fill="none" stroke="#fff" stroke-width="2.4"/></svg>',
+ revolut:'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#000"/><text x="22" y="30" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700" font-size="25">R</text></svg>',
+ "taptap-send":'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M12 16c6-8 14-8 20 0-4-2-9-2-12 2z" fill="#1f9d55"/><text x="22" y="32" text-anchor="middle" fill="#1b3a2a" font-family="Arial" font-size="9">Taptap</text></svg>',
+ skrill:'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#7a1a9a"/><text x="22" y="27" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="800" font-size="12">Skrill</text></svg>',
+ "western-union":'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#fff"/><path d="M6 14l8 18 6-12 6 12 8-18-6 0-3 8-5-10-5 10-3-8z" fill="#ffd400" stroke="#1b1405" stroke-width="1.4"/></svg>',
+ other:'<svg viewBox="0 0 44 44"><rect width="44" height="44" fill="#243947"/><path d="M12 22h20M22 12v20" stroke="#fff" stroke-width="3"/></svg>'
+};
+const CRYPTO_LABELS={"BTC:Bitcoin":"Bitcoin (BTC)","ETH:Ethereum":"Ethereum (ETH)","USDT:TRON":"USDT (TRC-20)","USDT:BNB Chain":"USDT (BNB Chain)","USDT:Solana":"USDT (Solana)","USDT:Arbitrum":"USDT (Arbitrum)","USDC:Solana":"USDC (Solana)","USDC:Base":"USDC (Base)","USDC:BNB Chain":"USDC (BNB Chain)","USDC:Arbitrum":"USDC (Arbitrum)"};
+const CRYPTO_ICONS={
+ BTC:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#f7931a"/><text x="22" y="30" text-anchor="middle" fill="#fff" font-family="Arial" font-size="24">₿</text></svg>',
+ USDT:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#26a17b"/><path d="M12 13h20v4h-8v3c5 .3 8 1.2 8 2.3s-3 2-8 2.3V33h-4v-8.4c-5-.3-8-1.2-8-2.3s3-2 8-2.3v-3h-8z" fill="#fff"/></svg>',
+ ETH:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#5368a0"/><path d="M22 7l-9 15 9 5 9-5zM13 24l9 13 9-13-9 5z" fill="#fff"/></svg>',
+ USDC:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#2775ca"/><circle cx="22" cy="22" r="12" fill="none" stroke="#fff" stroke-width="2"/><path d="M22 13v18M27 17h-7a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-7" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+ other:'<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#425365"/><text x="22" y="28" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14">CR</text></svg>'
+};
+refreshPaymentOptions();
 let pick=0;
-const pmsg=m=>{const b=CONFIG.bots[pick];return`Hello, I'd like to buy ${b.name} ($${b.price}).`+(m?` Payment method: ${m}.`:"")};
+const pmsg=m=>{const b=CONFIG.bots[pick],method=CONFIG.methods.find(x=>x.name===m);return`Hello, I'd like to buy ${b.name} ($${b.price}).`+(m?` Payment method: ${m}.`:"")+(method&&method.instructions?` ${method.instructions}`:"")};
 const waU=t=>`https://wa.me/${CONFIG.whatsapp||""}?text=${encodeURIComponent(t)}`,tgU=t=>`https://t.me/${CONFIG.telegram}?text=${encodeURIComponent(t)}`;
 function links(){
  $$("#pay [data-wa]").forEach(a=>a.href=waU(a.dataset.m?pmsg(a.dataset.m):a.closest(".pp-big")?"Hello, I've made my payment. Here is my proof of payment for "+CONFIG.bots[pick].name+".":pmsg()));
  $$("#pay [data-tg]").forEach(a=>a.href=a.dataset.tg=="review"?"https://t.me/"+CONFIG.telegram:tgU(a.dataset.m?pmsg(a.dataset.m):a.closest(".pp-big")?"Hello, I've made my payment. Here is my proof of payment for "+CONFIG.bots[pick].name+".":pmsg()))}
 function renderPay(){
  $("#ppb").innerHTML=CONFIG.bots.map((b,i)=>`<label class="pp-o${i==pick?" on":""}"><input type="radio" name="bot" value="${i}"${i==pick?" checked":""}><i class="pp-r"></i><span><b>${esc(b.name)} — $${b.price}</b><small>${esc(b.desc)}</small></span></label>`).join("");
- $("#ppp").innerHTML=CRY.map(c=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic">${c[2]}</i><b>${c[0]}</b><button type="button" class="pp-sa" data-a="${c[1]}">Show address</button></div><div class="pp-ad" hidden></div></div>`).join("")
- +MTHD.map(m=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic sq">${m[1]}</i><b>${m[0]}</b></div><div class="pp-gd"><a class="pp-gt" data-wa data-m="${m[0]}" target="_blank" rel="noopener">Get details</a><a class="pp-c wa" data-wa data-m="${m[0]}" target="_blank" rel="noopener" aria-label="${m[0]} details on WhatsApp"><svg><use href="#i-wa"/></svg></a><a class="pp-c pt" data-tg data-m="${m[0]}" target="_blank" rel="noopener" aria-label="${m[0]} details on Telegram"><svg><use href="#i-tg"/></svg></a></div></div>`).join("");
+ $("#ppp").innerHTML=CRY.map(c=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic">${c[2]}</i><b>${esc(c[0])}</b><button type="button" class="pp-sa" data-a="${esc(c[1])}">Show address</button></div><div class="pp-ad" hidden></div></div>`).join("")
+ +MTHD.map(m=>`<div class="pp-p"><div class="pp-pr"><i class="pp-ic sq">${m[1]}</i><b>${esc(m[0])}</b></div><div class="pp-gd"><a class="pp-gt" data-wa data-m="${esc(m[0])}" target="_blank" rel="noopener">Get details</a><a class="pp-c wa" data-wa data-m="${esc(m[0])}" target="_blank" rel="noopener" aria-label="${esc(m[0])} details on WhatsApp"><svg><use href="#i-wa"/></svg></a><a class="pp-c pt" data-tg data-m="${esc(m[0])}" target="_blank" rel="noopener" aria-label="${esc(m[0])} details on Telegram"><svg><use href="#i-tg"/></svg></a></div></div>`).join("");
  links()}
 $("#ppb").onchange=e=>{pick=+e.target.value;$$("#ppb .pp-o").forEach((o,i)=>o.classList.toggle("on",i==pick));links()};
 $("#ppp").onclick=e=>{const b=e.target.closest(".pp-sa"),c=e.target.closest(".pp-cp");
@@ -403,11 +433,12 @@ $("#ppp").onclick=e=>{const b=e.target.closest(".pp-sa"),c=e.target.closest(".pp
  if(box.hidden){box.innerHTML=a?`<span>${esc(a)}</span><button type="button" class="pp-cp" data-v="${esc(a)}">Copy address</button>`:"Address not available yet. Message us on WhatsApp or Telegram and we’ll send it.";box.hidden=false;b.textContent="Hide address"}else{box.hidden=true;b.textContent="Show address"}};
 function showPay(){renderPay();PAY.hidden=false;PAY.scrollTop=0;document.documentElement.classList.add("lock")}
 function hidePay(){PAY.hidden=true;document.documentElement.classList.remove("lock")}
-function openPay(){try{history.pushState({pay:1},"","#buy")}catch{}showPay()}
+async function openPay(){if(!await publicConfigPromise){toast("Checkout settings are unavailable. Please try again later.");return}try{history.pushState({pay:1},"","#buy")}catch{}showPay()}
 $("#ppx").onclick=()=>{if(history.state&&history.state.pay)history.back();else{try{history.replaceState(null,"",location.pathname+location.search)}catch{}hidePay()}};
-addEventListener("popstate",()=>location.hash=="#buy"?showPay():hidePay());
+addEventListener("popstate",()=>{if(location.hash=="#buy")publicConfigPromise.then(ok=>ok?showPay():hidePay());else hidePay()});
 addEventListener("keydown",e=>{if(e.key=="Escape"&&!PAY.hidden)$("#ppx").click()});
-if(location.hash=="#buy")showPay();
+const publicConfigPromise=loadPublicConfig().then(()=>true).catch(e=>{console.error(e);toast("Checkout settings could not be loaded.");return false});
+if(location.hash=="#buy")publicConfigPromise.then(ok=>{if(ok)showPay()});
 $$("[data-buy]").forEach(b=>b.onclick=openPay);
 </script>
 </body>
