@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'scalpin-site-shell-v1';
+const CACHE_NAME = 'scalpin-site-shell-v2';
 const SHELL_URL = new URL('/', self.location.origin).href;
 const PRECACHE_URLS = [
   SHELL_URL,
