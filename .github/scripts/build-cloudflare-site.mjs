@@ -34,5 +34,15 @@ if (configured.includes('__SUPABASE_URL_JSON__') || configured.includes('__SUPAB
 }
 
 await mkdir(join(outputDirectory, 'apk'), { recursive: true });
+await mkdir(join(outputDirectory, 'icons'), { recursive: true });
 await writeFile(join(outputDirectory, 'index.html'), configured);
 await copyFile(join(repoRoot, 'apk', 'scalpin.apk'), join(outputDirectory, 'apk', 'scalpin.apk'));
+for (const file of ['manifest.webmanifest', 'pwa.js', 'sw.js']) {
+  await copyFile(join(repoRoot, file), join(outputDirectory, file));
+}
+for (const size of [180, 192, 512]) {
+  await copyFile(
+    join(repoRoot, 'icons', `pwa-${size}.png`),
+    join(outputDirectory, 'icons', `pwa-${size}.png`),
+  );
+}
